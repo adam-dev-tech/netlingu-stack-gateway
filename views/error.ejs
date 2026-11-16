@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title><%= title %> · Netlingu</title>
+    <script src="/js/appearance.js?v=<%= assetVersion %>"></script>
+    <script src="/js/i18n.js?v=<%= assetVersion %>" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=<%= assetVersion %>">
+    <link rel="stylesheet" href="/theme-apple.css?v=<%= assetVersion %>">
+    <link rel="icon" href="/favicon.png?v=<%= assetVersion %>" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=<%= assetVersion %>">
+  </head>
+  <body class="landing-body">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="error-appearance"><%- include("partials/appearance-control") %></div>
+    <main id="main" class="error-page">
+      <p class="mono muted">HTTP <%= status %></p>
+      <h1><%= title %></h1>
+      <p class="muted"><%= message %></p>
+      <a class="btn btn-primary" href="/">Back to the study lab</a>
+    </main>
+  </body>
+</html>

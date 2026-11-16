@@ -1,0 +1,68 @@
+{
+  "slug": "ccna",
+  "title": "Cisco CCNA: Wire It, Route It, Secure It",
+  "summary": "Build a branch network from an empty switch to a routed, filtered, documented floor. Every lesson ends with commands you can type and output you should recognise.",
+  "level": "Associate",
+  "cert": "CCNA 200-301",
+  "order": 1,
+  "estimatedHours": 18,
+  "tags": ["cisco", "switching", "routing", "security"],
+  "lessons": [
+    {
+      "slug": "how-networks-move-data",
+      "title": "How Networks Move Data",
+      "summary": "Encapsulation, the OSI and TCP/IP models, and what a frame, packet, and segment actually contain.",
+      "minutes": 35,
+      "tags": ["fundamentals", "osi", "tcp-ip"]
+    },
+    {
+      "slug": "ipv4-addressing",
+      "title": "IPv4 Addressing Without Guesswork",
+      "summary": "Binary, prefix length, network and broadcast addresses, and the private ranges you will meet on every job.",
+      "minutes": 45,
+      "tags": ["ipv4", "addressing"]
+    },
+    {
+      "slug": "subnetting-that-sticks",
+      "title": "Subnetting That Sticks",
+      "summary": "Borrow bits with confidence, size subnets from host counts, and plan a VLSM layout that does not waste space.",
+      "minutes": 55,
+      "tags": ["subnetting", "vlsm", "ipv4"]
+    },
+    {
+      "slug": "switching-and-vlans",
+      "title": "Switching and VLANs",
+      "summary": "MAC learning, flooding, access ports, and why a VLAN is a broadcast domain rather than a colour on a diagram.",
+      "minutes": 45,
+      "tags": ["switching", "vlan", "mac"]
+    },
+    {
+      "slug": "trunks-and-spanning-tree",
+      "title": "Trunks, 802.1Q, and Spanning Tree",
+      "summary": "Tag frames between switches, keep native VLANs aligned, and understand how STP stops a loop before it melts the LAN.",
+      "minutes": 50,
+      "tags": ["trunking", "802.1q", "stp"]
+    },
+    {
+      "slug": "routing-static-and-ospf",
+      "title": "Routing: Static Routes and OSPF",
+      "summary": "Build a routing table, choose a default gateway that works, and bring up OSPF neighbours without guessing at timers.",
+      "minutes": 55,
+      "tags": ["routing", "ospf", "static"]
+    },
+    {
+      "slug": "acls-and-nat",
+      "title": "ACLs and NAT",
+      "summary": "Filter traffic in the right direction at the right place, then translate private addresses out to the internet with PAT.",
+      "minutes": 50,
+      "tags": ["acl", "nat", "security"]
+    },
+    {
+      "slug": "operations-and-hardening",
+      "title": "Operations and Hardening",
+      "summary": "DHCP, DNS, NTP, SSH, port security, and the small configuration habits that keep a network supportable.",
+      "minutes": 45,
+      "tags": ["operations", "security", "wireless"]
+    }
+  ]
+}

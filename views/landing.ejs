@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Netlingu: guided CCNA and MTCNA study paths with Markdown lessons, visual modules, timed practice exams, labs, break-fix scenarios, and a searchable library.">
+    <title>Netlingu</title>
+    <script src="/js/appearance.js?v=<%= assetVersion %>"></script>
+    <script src="/js/i18n.js?v=<%= assetVersion %>" defer></script>
+    <script src="/js/landing-features.js?v=<%= assetVersion %>" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=<%= assetVersion %>">
+    <link rel="stylesheet" href="/theme-apple.css?v=<%= assetVersion %>">
+    <link rel="icon" href="/favicon.png?v=<%= assetVersion %>" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=<%= assetVersion %>">
+  </head>
+  <body class="landing-body">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="landing-header">
+      <a class="brand" href="/" aria-label="Netlingu home" title="Netlingu">
+        <img
+          class="brand-logo"
+          src="/brand-logo.png?v=<%= assetVersion %>"
+          alt="Netlingu"
+          width="101"
+          height="36"
+          decoding="async"
+        >
+      </a>
+      <nav class="landing-nav" aria-label="Account">
+        <span class="header-badge mono">CCNA · MTCNA</span>
+        <%- include("partials/appearance-control") %>
+        <a class="landing-nav-link" href="/pricing">Pricing</a>
+        <a class="landing-nav-link" href="/login">Sign in</a>
+        <a class="landing-nav-cta" href="/register">Create account</a>
+      </nav>
+    </header>
+
+    <main id="main" class="landing-main">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title">Learn networking<br><span class="hero-accent">by building and testing.</span></h1>
+        <p class="hero-lede">
+          Prepare for CCNA and MTCNA with guided Markdown lessons, interactive
+          network visuals, spaced-repetition flashcards, timed exams, break-fix
+          scenarios, and tracked labs.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/register">Create free account</a>
+          <a class="btn btn-ghost" href="/login">Sign in</a>
+          <% if (googleConfigured) { %>
+            <a class="btn btn-google" href="/auth/google">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path fill="#777770" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
+                <path fill="#777770" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/>
+                <path fill="#d4aa00" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.6V6.7H1.4a12 12 0 0 0 0 10.8l4-3.1z"/>
+                <path fill="#777770" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A11.5 11.5 0 0 0 12 0 12 12 0 0 0 1.4 6.7l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/>
+              </svg>
+              Continue with Google
+            </a>
+          <% } %>
+        </div>
+
+        <% if (error) { %>
+          <p class="form-error" role="alert"><%= error %></p>
+        <% } %>
+
+      </section>
+
+      <section class="landing-method" aria-labelledby="method-title">
+        <div class="section-heading">
+          <p class="eyebrow mono">LEARN. PRACTICE. VERIFY.</p>
+          <h2 id="method-title">Turn each topic into a working skill.</h2>
+          <p class="muted">Read a concept, see packet flow, configure a lab, then explain the fault you find.</p>
+        </div>
+        <div class="method-steps">
+          <article><span>01 / LEARN</span><h3>Read the Markdown lesson</h3><p>Short explanations, diagrams, command examples, and checkpoints keep each topic focused.</p></article>
+          <article><span>02 / PRACTICE</span><h3>Recall it from memory</h3><p>Flashcards and quizzes find the gaps before they become exam-day surprises.</p></article>
+          <article><span>03 / BUILD</span><h3>Configure a working network</h3><p>Follow Cisco IOS and MikroTik RouterOS labs with verification commands at every step.</p></article>
+          <article><span>04 / TROUBLESHOOT</span><h3>Explain what went wrong</h3><p>Break-fix scenarios turn show output and symptoms into a repeatable diagnosis.</p></article>
+        </div>
+      </section>
+      <section class="markdown-showcase" aria-labelledby="markdown-title">
+        <div class="markdown-copy">
+          <p class="eyebrow mono">HOW LESSONS ARE ORGANIZED</p><h2 id="markdown-title">Read each topic as a structured Markdown lesson.</h2>
+          <p class="muted">Lessons are organized like practical field notes: clear headings, scannable tables, safe code blocks, callouts, and a next step when you finish.</p>
+          <a class="btn btn-ghost" href="/app/paths">View CCNA and MTCNA paths</a>
+        </div>
+        <article class="lesson-preview" aria-label="Sample Markdown lesson">
+          <div class="lesson-toolbar"><span><i></i><i></i><i></i> lesson.md</span><span>CCNA · SWITCHING</span></div>
+          <div class="lesson-content"><p class="lesson-kicker">03: SWITCHING FUNDAMENTALS</p><h3>VLANs separate broadcast domains</h3><p>A VLAN lets one physical switch carry multiple logical networks. Access ports connect endpoints; trunks carry tagged traffic between network devices.</p><div class="lesson-callout"><strong>Remember</strong><br>A trunk is a link. A VLAN is a logical broadcast domain.</div><div class="lesson-table"><span>Port mode</span><span>Typical use</span><b>Access</b><span>Endpoint to switch</span><b>Trunk</b><span>Switch to switch</span></div><pre><code>interface gi0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20</code></pre><p class="lesson-check">✓ Checkpoint: Which port mode carries multiple VLANs?</p></div>
+        </article>
+      </section>
+      <section class="path-preview" aria-labelledby="path-title">
+        <div><p class="eyebrow mono">START WITH A REAL GOAL</p><h2 id="path-title">Choose your next certification step.</h2></div>
+        <div class="path-cards"><article><span class="path-tag">CISCO</span><h3>CCNA foundations</h3><p>Addressing · switching · routing · operations</p><a href="/app/paths">View CCNA path</a></article><article><span class="path-tag">MIKROTIK</span><h3>MTCNA foundations</h3><p>RouterOS · DHCP · NAT · firewall · wireless</p><a href="/app/paths">View MTCNA path</a></article><article><span class="path-tag">PRACTICAL</span><h3>Network security</h3><p>Segmentation · remote access · monitoring</p><a href="/app/paths">View security path</a></article></div>
+      </section>
+
+      <section
+        class="feature-carousel"
+        id="how-it-works"
+        aria-labelledby="features-title"
+        aria-roledescription="carousel"
+        data-feature-carousel
+      >
+        <h2 id="features-title" class="sr-only">Platform features</h2>
+        <div
+          class="feature-carousel-viewport"
+          id="feature-carousel-viewport"
+          data-feature-viewport
+          aria-live="off"
+        >
+          <div class="feature-carousel-track" data-feature-track>
+            <div
+              class="feature-carousel-slide"
+              data-feature-slide
+              role="group"
+              aria-roledescription="slide"
+              aria-label="Features 1 to 3 of 10"
+              aria-hidden="false"
+            >
+              <article class="feature-card" data-feature-card>
+                <span class="feature-index mono">01</span>
+                <h3>Guided learning paths</h3>
+                <p>Work through ordered CCNA, MTCNA, and security lessons in a clean Markdown reader, with tables, callouts, and progress saved per account.</p>
+              </article>
+              <article class="feature-card" data-feature-card>
+                <span class="feature-index mono">02</span>
+                <h3>Visual modules</h3>
+                <p>Step through encapsulation, TCP handshakes, subnetting, VLAN trunks, and OSPF adjacency with short animated explanations.</p>
+              </article>
+              <article class="feature-card" data-feature-card>
+                <span class="feature-index mono">03</span>
+                <h3>Spaced repetition</h3>
+                <p>Review only what is due, rate recall honestly, and let a simplified SM-2 schedule keep the queue honest.</p>
+              </article>
+            </div>
+            <div
+              class="feature-carousel-slide"
+              data-feature-slide
+              role="group"
+              aria-roledescription="slide"
+              aria-label="Features 4 to 6 of 10"
+              aria-hidden="true"
+              inert
+            >
+              <article class="feature-card" data-feature-card>
+                <span class="feature-index mono">04</span>
+                <h3>Timed practice exams</h3>
+                <p>Thirty-question exam-style runs with a live countdown, question navigator, automatic submission, and explanations after grading.</p>
+              </article>
+              <article class="feature-card" data-feature-card>
+                <span class="feature-index mono">05</span>
+                <h3>Break-fix scenarios</h3>
+                <p>Read the evidence from a broken network, form a diagnosis, then reveal the reasoning and log your attempts.</p>
+              </article>
+              <article class="feature-card" data-feature-card>
+                <span class="feature-index mono">06</span>
+                <h3>Hands-on build projects</h3>
+                <p>Open-ended briefs with interactive checklists, verification evidence, and completion that stays with your account.</p>
+              </article>
+            </div>
+            <div
+              class="feature-carousel-slide"
+              data-feature-slide
+              role="group"
+              aria-roledescription="slide"
+              aria-label="Features 7 to 9 of 10"
+              aria-hidden="true"
+              inert
+            >
+              <article class="feature-card" data-feature-card>
+                <span class="feature-index mono">07</span>
+                <h3>Cisco and MikroTik labs</h3>
+                <p>Track IOS and RouterOS labs with objectives, command walkthroughs, verification steps, and your own working notes.</p>
+              </article>
+              <article class="feature-card" data-feature-card>
+                <span class="feature-index mono">08</span>
+                <h3>Tools and topology sandbox</h3>
+                <p>Subnet and VLSM planners, wildcard and base converters, plus a drag-and-drop topology canvas that validates the design.</p>
+              </article>
+              <article class="feature-card" data-feature-card>
+                <span class="feature-index mono">09</span>
+                <h3>Library and notes</h3>
+                <p>Search across indexed PDFs, jump to the matching page, and keep a private notebook for commands and lab observations.</p>
+              </article>
+            </div>
+            <div
+              class="feature-carousel-slide"
+              data-feature-slide
+              role="group"
+              aria-roledescription="slide"
+              aria-label="Feature 10 of 10"
+              aria-hidden="true"
+              inert
+            >
+              <article class="feature-card" data-feature-card>
+                <span class="feature-index mono">10</span>
+                <h3>Offline Cisco IOS simulator</h3>
+                <p>Practice common switch and router commands in an isolated browser console before using them in a real lab.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+        <div class="feature-carousel-controls" role="group" aria-label="Feature carousel controls">
+          <button
+            class="feature-carousel-control"
+            type="button"
+            data-feature-previous
+            aria-label="Previous feature group"
+            aria-controls="feature-carousel-viewport"
+          >Previous</button>
+          <button
+            class="feature-carousel-control"
+            type="button"
+            data-feature-toggle
+            aria-label="Pause automatic feature slides"
+            aria-controls="feature-carousel-viewport"
+          >Pause</button>
+          <button
+            class="feature-carousel-control"
+            type="button"
+            data-feature-next
+            aria-label="Next feature group"
+            aria-controls="feature-carousel-viewport"
+          >Next</button>
+        </div>
+      </section>
+
+      <section class="landing-note panel" aria-labelledby="content-note">
+        <div>
+          <h2 id="content-note">Content stays under your control</h2>
+          <p class="muted">
+            Public accounts see public decks, quizzes, labs, and documents. Imported
+            CCNA, MTCNA, and Anki material is admin-only by default. An admin must
+            deliberately mark an item public before anyone else can see it.
+          </p>
+        </div>
+        <span class="badge badge-admin mono">admin-gated</span>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <img
+        class="footer-logo"
+        src="/brand-logo.png?v=<%= assetVersion %>"
+        alt="Netlingu"
+        width="73"
+        height="26"
+        decoding="async"
+      >
+      <span class="muted small">Built for deliberate practice. Original starter content included.</span>
+      <nav class="footer-links" aria-label="Legal and pricing">
+        <a href="/pricing">Pricing</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/refunds">Refunds</a>
+      </nav>
+    </footer>
+  </body>
+</html>

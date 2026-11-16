@@ -1,0 +1,68 @@
+{
+  "slug": "ccna",
+  "title": "Cisco CCNA: Menghubungkan, Merutekan, dan Mengamankan Jaringan",
+  "summary": "Bangun jaringan cabang mulai dari switch kosong hingga jaringan yang memiliki routing, penyaringan, dan dokumentasi. Setiap pelajaran diakhiri dengan perintah yang dapat Anda praktikkan serta keluaran yang perlu Anda kenali.",
+  "level": "Associate",
+  "cert": "CCNA 200-301",
+  "order": 1,
+  "estimatedHours": 18,
+  "tags": ["cisco", "switching", "routing", "security"],
+  "lessons": [
+    {
+      "slug": "how-networks-move-data",
+      "title": "Bagaimana Jaringan Mengirimkan Data",
+      "summary": "Enkapsulasi, model OSI dan TCP/IP, serta isi frame, paket, dan segmen.",
+      "minutes": 35,
+      "tags": ["fundamentals", "osi", "tcp-ip"]
+    },
+    {
+      "slug": "ipv4-addressing",
+      "title": "Pengalamatan IPv4 tanpa Tebakan",
+      "summary": "Bilangan biner, panjang prefiks, alamat network dan broadcast, serta rentang privat yang umum dijumpai.",
+      "minutes": 45,
+      "tags": ["ipv4", "addressing"]
+    },
+    {
+      "slug": "subnetting-that-sticks",
+      "title": "Subnetting yang Mudah Dipahami",
+      "summary": "Pinjam bit dengan tepat, tentukan ukuran subnet berdasarkan jumlah host, dan rencanakan VLSM tanpa membuang alamat.",
+      "minutes": 55,
+      "tags": ["subnetting", "vlsm", "ipv4"]
+    },
+    {
+      "slug": "switching-and-vlans",
+      "title": "Switching dan VLAN",
+      "summary": "Pelajari pembelajaran alamat MAC, flooding, port access, serta alasan VLAN merupakan broadcast domain.",
+      "minutes": 45,
+      "tags": ["switching", "vlan", "mac"]
+    },
+    {
+      "slug": "trunks-and-spanning-tree",
+      "title": "Trunk, 802.1Q, dan Spanning Tree",
+      "summary": "Tandai frame antar-switch, selaraskan native VLAN, dan pahami cara STP mencegah loop jaringan.",
+      "minutes": 50,
+      "tags": ["trunking", "802.1q", "stp"]
+    },
+    {
+      "slug": "routing-static-and-ospf",
+      "title": "Routing: Rute Statis dan OSPF",
+      "summary": "Bangun tabel routing, pilih default gateway yang sesuai, dan aktifkan tetangga OSPF dengan parameter yang tepat.",
+      "minutes": 55,
+      "tags": ["routing", "ospf", "static"]
+    },
+    {
+      "slug": "acls-and-nat",
+      "title": "ACL dan NAT",
+      "summary": "Saring lalu lintas pada arah dan lokasi yang tepat, lalu terjemahkan alamat privat ke internet menggunakan PAT.",
+      "minutes": 50,
+      "tags": ["acl", "nat", "security"]
+    },
+    {
+      "slug": "operations-and-hardening",
+      "title": "Operasional dan Penguatan Keamanan",
+      "summary": "DHCP, DNS, NTP, SSH, keamanan port, serta kebiasaan konfigurasi untuk menjaga jaringan tetap mudah dikelola.",
+      "minutes": 45,
+      "tags": ["operations", "security", "wireless"]
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="<%= mode === 'register' ? 'Create your free Netlingu study account.' : 'Sign in to your Netlingu study account.' %>">
+    <title><%= mode === 'register' ? 'Create account' : 'Sign in' %> · Netlingu</title>
+    <script src="/js/appearance.js?v=<%= assetVersion %>"></script>
+    <script src="/js/i18n.js?v=<%= assetVersion %>" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=<%= assetVersion %>">
+    <link rel="stylesheet" href="/theme-apple.css?v=<%= assetVersion %>">
+    <link rel="icon" href="/favicon.png?v=<%= assetVersion %>" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=<%= assetVersion %>">
+    <script src="/js/captcha.js?v=<%= assetVersion %>" defer></script>
+    <script src="/js/password-visibility.js?v=<%= assetVersion %>" defer></script>
+  </head>
+  <body class="auth-body">
+    <a class="skip-link" href="#auth-main">Skip to content</a>
+    <header class="auth-header">
+      <a class="brand" href="/" aria-label="Netlingu home" title="Netlingu">
+        <img
+          class="brand-logo"
+          src="/brand-logo.png?v=<%= assetVersion %>"
+          alt="Netlingu"
+          width="90"
+          height="32"
+          decoding="async"
+        >
+      </a>
+      <nav class="auth-header-links" aria-label="Account">
+        <%- include("partials/appearance-control") %>
+        <% if (mode === 'register') { %>
+          <span class="muted small">Already have an account?</span>
+          <a class="auth-header-cta" href="/login">Sign in</a>
+        <% } else { %>
+          <span class="muted small">New to Netlingu?</span>
+          <a class="auth-header-cta" href="/register">Create account</a>
+        <% } %>
+      </nav>
+    </header>
+
+    <main id="auth-main" class="auth-main">
+      <div class="auth-layout">
+        <section class="auth-pitch" aria-labelledby="auth-pitch-title">
+          <p class="eyebrow">CCNA AND MTCNA STUDY</p>
+          <h1 id="auth-pitch-title">Study smarter.<br><span class="hero-accent">Pass with confidence.</span></h1>
+          <p class="auth-pitch-lede">
+            Prepare for CCNA and MTCNA with spaced repetition,
+            practice checkpoints, Packet Tracer labs, notes, and a searchable library.
+          </p>
+          <ul class="auth-points">
+            <li>
+              <span class="auth-point-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor"/></svg>
+              </span>
+              <span><strong>Review only what's due.</strong> A simplified SM-2 schedule keeps every session focused.</span>
+            </li>
+            <li>
+              <span class="auth-point-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 3h6l1 2h3v15H5V5h3l1-2zm-2 5v10h10V8H7z" fill="currentColor"/></svg>
+              </span>
+              <span><strong>Checkpoints and labs.</strong> 42 practice questions and Cisco IOS + RouterOS lab walkthroughs.</span>
+            </li>
+            <li>
+              <span class="auth-point-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-4z" fill="currentColor"/></svg>
+              </span>
+              <span><strong>Your material stays private.</strong> Progress, notes, and admin-gated content stay under your control.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="auth-card" aria-labelledby="auth-title">
+          <div class="auth-card-head">
+            <h2 id="auth-title"><%= mode === 'register' ? 'Create your account' : 'Welcome back' %></h2>
+            <p class="muted"><%= mode === 'register' ? 'Start with a free account. No credit card required.' : 'Sign in to pick up where you left off.' %></p>
+          </div>
+
+          <% if (error) { %>
+            <p class="form-error" role="alert"><%= error %></p>
+          <% } %>
+
+          <% if (googleConfigured) { %>
+            <a class="btn btn-google btn-block" href="/auth/google">
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+                <path fill="#777770" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
+                <path fill="#777770" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/>
+                <path fill="#d4aa00" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.6V6.7H1.4a12 12 0 0 0 0 10.8l4-3.1z"/>
+                <path fill="#777770" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A11.5 11.5 0 0 0 12 0 12 12 0 0 0 1.4 6.7l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/>
+              </svg>
+              Continue with Google
+            </a>
+            <div class="auth-divider"><span>or use your email</span></div>
+          <% } %>
+
+          <form class="auth-form" method="post" action="/auth/<%= mode %>">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <input type="hidden" name="captcha_id" value="<%= captchaId %>">
+
+            <% if (mode === 'register') { %>
+              <label class="field">
+                <span>Full name</span>
+                <input type="text" name="name" value="<%= values.name || '' %>" autocomplete="name" maxlength="120" required>
+              </label>
+            <% } %>
+
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="email" value="<%= values.email || '' %>" autocomplete="email" inputmode="email" maxlength="254" required>
+            </label>
+
+            <label class="field">
+              <span>Password</span>
+              <input id="auth-password" type="password" name="password" autocomplete="<%= mode === 'register' ? 'new-password' : 'current-password' %>" minlength="8" required>
+            </label>
+            <label class="password-visibility">
+              <input type="checkbox" data-password-toggle aria-controls="auth-password">
+              <span class="password-visibility-en" lang="en">Show password</span>
+              <span class="password-visibility-id" lang="id">Tampilkan kata sandi</span>
+            </label>
+
+            <% if (mode === 'register') { %>
+              <p class="auth-hint">Use at least 8 characters.</p>
+            <% } %>
+
+            <div class="captcha" data-captcha>
+              <div class="captcha-media">
+                <img
+                  class="captcha-image"
+                  data-captcha-image
+                  src="/auth/captcha/<%= captchaId %>"
+                  width="208"
+                  height="64"
+                  alt="Verification code image. Enter the 5 characters shown."
+                  decoding="async"
+                >
+                <button
+                  class="captcha-refresh"
+                  data-captcha-refresh
+                  type="button"
+                  aria-label="Load a new verification code image"
+                  title="New image"
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor"/>
+                  </svg>
+                </button>
+              </div>
+              <label class="field">
+                <span>Verification code</span>
+                <input
+                  type="text"
+                  name="captcha"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  maxlength="8"
+                  required
+                  aria-describedby="captcha-help"
+                >
+              </label>
+              <p class="auth-hint" id="captcha-help">Enter the 5 characters from the image. Not case-sensitive.</p>
+            </div>
+
+            <button class="btn btn-primary btn-block auth-submit" type="submit">
+              <%= mode === 'register' ? 'Create account' : 'Sign in' %>
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            <% if (mode === 'register') { %>
+              Already have an account? <a href="/login">Sign in</a>
+            <% } else { %>
+              New to Netlingu? <a href="/register">Create a free account</a>
+            <% } %>
+          </p>
+
+          <% if (devLogin && mode === 'login') { %>
+            <section class="auth-dev" aria-labelledby="auth-dev-title">
+              <div class="auth-dev-heading">
+                <h3 id="auth-dev-title">Developer access</h3>
+                <span class="badge badge-warn">local only</span>
+              </div>
+              <p class="muted small">Passwordless local admin sign-in.</p>
+              <dl class="auth-dev-credentials">
+                <div>
+                  <dt>Email</dt>
+                  <dd><code>admin@local.test</code></dd>
+                </div>
+                <div>
+                  <dt>Password</dt>
+                  <dd>Passwordless</dd>
+                </div>
+              </dl>
+              <a class="btn btn-secondary btn-block" href="/dev-login">Continue as Local Admin</a>
+            </section>
+          <% } %>
+        </section>
+      </div>
+    </main>
+
+    <footer class="auth-footer">
+      <img
+        class="footer-logo"
+        src="/brand-logo.png?v=<%= assetVersion %>"
+        alt="Netlingu"
+        width="68"
+        height="24"
+        decoding="async"
+      >
+      <span class="muted small">CCNA · MTCNA · Deliberate practice</span>
+    </footer>
+  </body>
+</html>

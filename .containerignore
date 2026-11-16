@@ -1,0 +1,14 @@
+.git
+.gitignore
+node_modules
+data
+coverage
+test
+.env
+.env.*
+!.env.example
+*.pdf
+cisco-ccna-200-301-the-complete-guide-to-getting-certified
+
+# Brand source artwork (derived assets live in public/)
+*Logo-*.png

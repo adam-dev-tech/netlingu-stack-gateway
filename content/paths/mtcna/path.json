@@ -1,0 +1,54 @@
+{
+  "slug": "mtcna",
+  "title": "MikroTik MTCNA: RouterOS from First Login to Production",
+  "summary": "Learn RouterOS the way you will operate it: at the terminal, with safe order of operations, explicit rollback points, and verification after every change.",
+  "level": "Associate",
+  "cert": "MTCNA",
+  "order": 2,
+  "estimatedHours": 14,
+  "tags": ["mikrotik", "routeros", "routing", "firewall"],
+  "lessons": [
+    {
+      "slug": "first-contact",
+      "title": "First Contact: Access, Identity, and Backups",
+      "summary": "WinBox, SSH, users, groups, safe-mode, export, and the first ten minutes on an unfamiliar RouterOS device.",
+      "minutes": 35,
+      "tags": ["routeros", "management", "backup"]
+    },
+    {
+      "slug": "addressing-and-dhcp",
+      "title": "Addressing, Pools, and DHCP",
+      "summary": "Assign addresses, build a DHCP pool and network, verify leases, and avoid the classic bridge/interface mistake.",
+      "minutes": 40,
+      "tags": ["routeros", "ipv4", "dhcp"]
+    },
+    {
+      "slug": "dns-and-firewall",
+      "title": "DNS and the Firewall Filter",
+      "summary": "Run a caching resolver, order filter rules correctly, and understand connection tracking without memorising a magic rule set.",
+      "minutes": 50,
+      "tags": ["routeros", "dns", "firewall"]
+    },
+    {
+      "slug": "nat-and-routing",
+      "title": "NAT, Masquerade, and Static Routing",
+      "summary": "Share one uplink with masquerade, publish a service with dst-nat, and add routes that do not create loops.",
+      "minutes": 45,
+      "tags": ["routeros", "nat", "routing"]
+    },
+    {
+      "slug": "queues-and-qos",
+      "title": "Queues and Basic QoS",
+      "summary": "Shape a guest network, prioritise voice, and use PCQ so one download cannot starve the room.",
+      "minutes": 40,
+      "tags": ["routeros", "qos", "queues"]
+    },
+    {
+      "slug": "wireless-and-vpn",
+      "title": "Wireless and VPN Tunnels",
+      "summary": "Configure a WPA2 access point, separate guest wireless, and bring up a remote-access tunnel with a documented address plan.",
+      "minutes": 45,
+      "tags": ["routeros", "wireless", "vpn"]
+    }
+  ]
+}

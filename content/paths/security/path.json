@@ -1,0 +1,40 @@
+{
+  "slug": "security",
+  "title": "Network Security Engineer: Detect, Triage, Contain",
+  "summary": "The defensive side of the same networks: model the threat, segment the blast radius, terminate remote access safely, and run an incident without guessing.",
+  "level": "Advanced",
+  "cert": "Security fundamentals",
+  "order": 3,
+  "estimatedHours": 10,
+  "tags": ["security", "segmentation", "vpn", "incident-response"],
+  "lessons": [
+    {
+      "slug": "threat-model-for-networks",
+      "title": "A Threat Model You Can Defend",
+      "summary": "Assets, adversaries, entry points, and the difference between a control that reduces risk and one that only looks reassuring.",
+      "minutes": 40,
+      "tags": ["security", "threat-model"]
+    },
+    {
+      "slug": "segmentation-and-acls",
+      "title": "Segmentation and Enforcement",
+      "summary": "Design trust zones, place enforcement points where they matter, and verify policy instead of assuming it.",
+      "minutes": 45,
+      "tags": ["security", "segmentation", "acl"]
+    },
+    {
+      "slug": "vpn-and-remote-access",
+      "title": "Remote Access Without a Moat of Hopes",
+      "summary": "Choose between VPN, zero-trust access, and bastion patterns; authenticate humans; and log the session.",
+      "minutes": 40,
+      "tags": ["security", "vpn", "remote-access"]
+    },
+    {
+      "slug": "monitoring-and-incident-response",
+      "title": "Monitoring and Incident Response",
+      "summary": "Collect the signals that matter, triage an alert, contain a compromised host, and write a timeline that survives review.",
+      "minutes": 45,
+      "tags": ["security", "monitoring", "incident-response"]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Developer sign-in · Netlingu</title>
+    <script src="/js/appearance.js?v=<%= assetVersion %>"></script>
+    <script src="/js/i18n.js?v=<%= assetVersion %>" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=<%= assetVersion %>">
+    <link rel="stylesheet" href="/theme-apple.css?v=<%= assetVersion %>">
+    <link rel="icon" href="/favicon.png?v=<%= assetVersion %>" type="image/png" sizes="64x64">
+  </head>
+  <body class="auth-body">
+    <a class="skip-link" href="#dev-login-main">Skip to content</a>
+    <header class="auth-header">
+      <a class="brand" href="/" aria-label="Netlingu home" title="Netlingu">
+        <img
+          class="brand-logo"
+          src="/brand-logo.png?v=<%= assetVersion %>"
+          alt="Netlingu"
+          width="90"
+          height="32"
+          decoding="async"
+        >
+      </a>
+      <nav class="auth-header-links" aria-label="Account">
+        <%- include("partials/appearance-control") %>
+        <a class="auth-header-cta" href="/login">Regular sign-in</a>
+      </nav>
+    </header>
+
+    <main id="dev-login-main" class="auth-main dev-auth-main">
+      <section class="auth-card dev-auth-card" aria-labelledby="dev-login-title">
+        <div class="auth-card-head">
+          <p class="eyebrow mono">LOCAL DEVELOPMENT · DEV ONLY</p>
+          <h1 id="dev-login-title">Developer sign-in</h1>
+          <p class="muted">Continue to the local study workspace as the developer admin.</p>
+        </div>
+        <form method="post" action="/auth/dev-admin">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <button class="btn btn-primary btn-block auth-submit" type="submit">
+            Continue as Local Admin
+          </button>
+        </form>
+        <p class="auth-dev muted small">This passwordless sign-in is available only when development login is enabled.</p>
+      </section>
+    </main>
+
+    <footer class="auth-footer">
+      <span class="muted small">Netlingu · Local development</span>
+    </footer>
+  </body>
+</html>

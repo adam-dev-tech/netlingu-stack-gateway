@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Netlingu pricing: start free with guided CCNA and MTCNA study paths, timed exams, labs, and tools.">
+    <title>Pricing · Netlingu</title>
+    <script src="/js/appearance.js?v=<%= assetVersion %>"></script>
+    <script src="/js/i18n.js?v=<%= assetVersion %>" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=<%= assetVersion %>">
+    <link rel="stylesheet" href="/theme-apple.css?v=<%= assetVersion %>">
+    <link rel="icon" href="/favicon.png?v=<%= assetVersion %>" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=<%= assetVersion %>">
+  </head>
+  <body class="landing-body">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="landing-header">
+      <a class="brand" href="/" aria-label="Netlingu home" title="Netlingu">
+        <img
+          class="brand-logo"
+          src="/brand-logo.png?v=<%= assetVersion %>"
+          alt="Netlingu"
+          width="101"
+          height="36"
+          decoding="async"
+        >
+      </a>
+      <nav class="landing-nav" aria-label="Account">
+        <%- include("partials/appearance-control") %>
+        <a class="landing-nav-link" href="/pricing" aria-current="page">Pricing</a>
+        <a class="landing-nav-link" href="/login">Sign in</a>
+        <a class="landing-nav-cta" href="/register">Create account</a>
+      </nav>
+    </header>
+
+    <main id="main" class="landing-main pricing-main">
+      <section class="legal-hero" aria-labelledby="pricing-title">
+        <p class="eyebrow mono">PRICING</p>
+        <h1 id="pricing-title">Study first.<br><span class="hero-accent">Pay later.</span></h1>
+        <p class="hero-lede">
+          Every account is free while Netlingu is in early access. Paid plans are
+          listed for planning, and nobody is billed until billing ships and you
+          explicitly choose an upgrade.
+        </p>
+      </section>
+
+      <section class="price-grid" aria-label="Plans">
+        <article class="price-card">
+          <div class="row-between">
+            <h2>Free</h2>
+            <span class="badge badge-ok">Available now</span>
+          </div>
+          <p class="price-value"><strong>$0</strong><span>/ forever</span></p>
+          <p class="muted">Everything you need to start a CCNA or MTCNA path today.</p>
+          <ul class="legal-list">
+            <li>All guided learning paths and Markdown lessons</li>
+            <li>Spaced-repetition decks and review history</li>
+            <li>Quizzes and 30-question timed practice exams</li>
+            <li>Visual modules, break-fix scenarios, and build projects</li>
+            <li>Cisco IOS and MikroTik RouterOS lab tracking</li>
+            <li>Networking tools, topology sandbox, notes, and library search</li>
+          </ul>
+          <a class="btn btn-primary" href="/register">Create free account</a>
+        </article>
+
+        <article class="price-card is-featured">
+          <div class="row-between">
+            <h2>Study Pass</h2>
+            <span class="badge badge-warn">Coming soon</span>
+          </div>
+          <p class="price-value"><strong>$9</strong><span>/ month</span></p>
+          <p class="muted">For people studying toward a date with a structured plan.</p>
+          <ul class="legal-list">
+            <li>Everything in Free</li>
+            <li>Expanded exam bank and additional full-length runs</li>
+            <li>Printable study plans and weekly summaries</li>
+            <li>Extended attempt history and trend reporting</li>
+            <li>Priority email support</li>
+          </ul>
+          <a class="btn btn-ghost" href="mailto:<%= supportEmail %>?subject=Study%20Pass%20waitlist">Join the waitlist</a>
+        </article>
+
+        <article class="price-card">
+          <div class="row-between">
+            <h2>Team</h2>
+            <span class="badge">By arrangement</span>
+          </div>
+          <p class="price-value"><strong>Talk</strong><span>to us</span></p>
+          <p class="muted">For small IT teams, bootcamps, and study groups.</p>
+          <ul class="legal-list">
+            <li>Everything in Study Pass</li>
+            <li>Shared cohort progress view</li>
+            <li>Private content pack for your own material</li>
+            <li>Admin-managed visibility for licensed content</li>
+            <li>Invoicing and purchase-order support</li>
+          </ul>
+          <a class="btn btn-ghost" href="mailto:<%= supportEmail %>?subject=Netlingu%20Team">Contact us</a>
+        </article>
+      </section>
+
+      <section class="legal-card pricing-faq" aria-labelledby="pricing-faq-title">
+        <h2 id="pricing-faq-title">Pricing questions</h2>
+        <div class="legal-body">
+          <section class="legal-section">
+            <h3>Is anything charged today?</h3>
+            <p>No. Accounts are free during early access. No payment details are collected and no card is charged.</p>
+          </section>
+          <section class="legal-section">
+            <h3>What happens to my progress if plans change?</h3>
+            <p>Your lessons, reviews, notes, and attempts stay attached to your account. A future paid plan changes features, not ownership of your study record.</p>
+          </section>
+          <section class="legal-section">
+            <h3>Do I need a paid plan for the CCNA or MTCNA content?</h3>
+            <p>No. The public learning paths, timed exams, labs, and tools are part of the free account.</p>
+          </section>
+          <section class="legal-section">
+            <h3>Can I import my own material?</h3>
+            <p>Administrators can import decks, quizzes, labs, and documents. Imported or licensed material stays admin-only until an administrator deliberately publishes it.</p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <img
+        class="footer-logo"
+        src="/brand-logo.png?v=<%= assetVersion %>"
+        alt="Netlingu"
+        width="73"
+        height="26"
+        decoding="async"
+      >
+      <span class="muted small">Built for deliberate practice. Original starter content included.</span>
+      <nav class="footer-links" aria-label="Legal and pricing">
+        <a href="/pricing" aria-current="page">Pricing</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/refunds">Refunds</a>
+      </nav>
+    </footer>
+  </body>
+</html>
