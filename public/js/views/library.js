@@ -50,7 +50,7 @@ function readerView(document, page) {
   `;
 }
 
-export async function render(container, ctx, params, query) {
+export async function render(container, ctx, query) {
   setTitle("LIBRARY", "Study library");
   const { documents } = await ctx.api("/api/library");
 

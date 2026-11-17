@@ -57,6 +57,18 @@ function computeAssetVersion() {
   return hash.digest("hex").slice(0, 10);
 }
 
+const STATIC_ASSET_PATH =
+  /\.(?:css|js|mjs|map|png|jpe?g|gif|svg|webp|avif|ico|woff2?|ttf|otf)$/i;
+
+// A single page view fetches 15–20 CSS/JS/image assets. Counting those against
+// the document budget locked active study sessions out after roughly 45 page
+// views, so only pages, APIs, and auth consume the global limiter.
+function shouldSkipRateLimit(req, config) {
+  if (config.env === "test") return true;
+  if (req.path === "/health") return true;
+  return req.method === "GET" && STATIC_ASSET_PATH.test(req.path);
+}
+
 const ERROR_MESSAGES = {
   google_not_configured:
     "Google sign-in is not configured yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to .env.",
@@ -110,7 +122,7 @@ function createApp(options = {}) {
       limit: 900,
       standardHeaders: "draft-8",
       legacyHeaders: false,
-      skip: () => config.env === "test",
+      skip: (req) => shouldSkipRateLimit(req, config),
       message: { error: "Too many requests. Please slow down." },
     }),
   );
@@ -429,4 +441,4 @@ function createApp(options = {}) {
   return { app, db, config };
 }
 
-module.exports = { createApp };
+module.exports = { createApp, shouldSkipRateLimit };

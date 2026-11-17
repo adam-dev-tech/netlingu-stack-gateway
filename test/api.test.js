@@ -5,7 +5,7 @@ const os = require("node:os");
 const path = require("node:path");
 const request = require("supertest");
 
-const { createApp } = require("../src/app");
+const { createApp, shouldSkipRateLimit } = require("../src/app");
 
 let app;
 let db;
@@ -873,4 +873,18 @@ test("public landing, pricing, and legal pages render", async () => {
 
   const missing = await request(app).get("/not-a-route").expect(404);
   assertAppearanceControl(missing.text);
+});
+
+test("static assets and health checks do not consume the global rate limit", () => {
+  const config = { env: "development" };
+  const req = (method, path) => ({ method, path });
+  assert.equal(shouldSkipRateLimit(req("GET", "/styles.css"), config), true);
+  assert.equal(shouldSkipRateLimit(req("GET", "/js/main.js"), config), true);
+  assert.equal(shouldSkipRateLimit(req("GET", "/theme-apple.css"), config), true);
+  assert.equal(shouldSkipRateLimit(req("GET", "/favicon.png"), config), true);
+  assert.equal(shouldSkipRateLimit(req("GET", "/health"), config), true);
+  assert.equal(shouldSkipRateLimit(req("POST", "/styles.css"), config), false);
+  assert.equal(shouldSkipRateLimit(req("GET", "/app/paths/ccna"), config), false);
+  assert.equal(shouldSkipRateLimit(req("GET", "/api/dashboard"), config), false);
+  assert.equal(shouldSkipRateLimit(req("GET", "/styles.css"), { env: "test" }), true);
 });

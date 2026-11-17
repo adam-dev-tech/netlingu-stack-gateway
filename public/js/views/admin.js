@@ -76,7 +76,7 @@ function contentTable(title, type, rows, columns) {
   `;
 }
 
-export async function render(container, ctx, params, query) {
+export async function render(container, ctx, query) {
   setTitle("ADMIN", "Admin");
   let activeTab = TABS.some((tab) => tab.id === query.get("tab"))
     ? query.get("tab")

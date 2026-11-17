@@ -567,3 +567,20 @@ test("view modules emit no inline style attributes blocked by CSP", async () => 
   }
   assert.deepEqual(offences, [], "use data-progress/data-scale and CSSOM instead");
 });
+
+test("search-param views read the query from their third argument", async () => {
+  // The router calls fn(view, ctx, ...captures, searchParams). Views on routes
+  // without captures therefore receive the search params as their third
+  // argument; a fourth "query" parameter is always undefined.
+  for (const file of ["admin.js", "library.js", "visuals.js"]) {
+    const source = await readFile(
+      new URL(`../public/js/views/${file}`, import.meta.url),
+      "utf8",
+    );
+    const signature = source.match(/export (?:async )?function render\(([^)]*)\)/);
+    assert.ok(signature, `${file} exports render`);
+    const params = signature[1].split(",").map((value) => value.trim());
+    assert.equal(params.length, 3, `${file} must take (container, ctx, query)`);
+    assert.match(params[2], /query/, `${file} third argument must be the query`);
+  }
+});
