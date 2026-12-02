@@ -132,8 +132,11 @@ test("passwordless developer sign-in remains unavailable in production", async (
   try {
     await request(productionApp.app).get("/dev-login").expect(404);
     await request(productionApp.app).post("/auth/dev-admin").expect(404);
-    const loginPage = await request(productionApp.app).get("/login").expect(200);
-    assert.doesNotMatch(loginPage.text, /Developer access|admin@local\.test/);
+    await request(productionApp.app).get("/login").expect(302).expect("location", "/app");
+    await request(productionApp.app).get("/register").expect(302).expect("location", "/app");
+    await request(productionApp.app).get("/admin").expect(302).expect("location", "/app");
+    const me = await request(productionApp.app).get("/api/me").expect(200);
+    assert.equal(me.body.user.guest, true);
   } finally {
     productionApp.db.close();
     fs.rmSync(productionDataDir, { recursive: true, force: true });

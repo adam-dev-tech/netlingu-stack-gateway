@@ -94,8 +94,15 @@ function createApp(options = {}) {
     if (dir) fs.mkdirSync(dir, { recursive: true });
   }
   const db =
-    options.db || createDatabase(config.dataDir, { seed: options.seed !== false });
+    options.db ||
+    createDatabase(config.dataDir, {
+      seed: options.seed !== false,
+      memory: config.memoryDatabase !== false,
+    });
   const content = options.content || createContent();
+  // Account pages exist only inside the test harness. The deployed site is
+  // open: every visitor is a guest with browser-local progress.
+  const authRoutesEnabled = config.env === "test";
   const app = express();
   app.disable("x-powered-by");
   app.set("view engine", "ejs");
@@ -175,51 +182,50 @@ function createApp(options = {}) {
       eyebrow: "PRIVACY",
       title: "Privacy policy",
       summary:
-        "What Netlingu stores, why it stores it, and how to get your data back or removed.",
+        "What Netlingu stores, why it stores it, and what stays in your browser.",
       sections: [
         {
           heading: "What we collect",
           body: [
-            "We collect the information needed to run a study account: your email address, display name, a hashed password or Google account identifier, and the study activity you create.",
+            "Netlingu has no account system and no study database. The platform serves public content and stores your progress only in this browser.",
           ],
           bullets: [
-            "Account data: email, display name, role, sign-in timestamps.",
-            "Study data: lesson and path progress, project checklists, scenario attempts, flashcard reviews, quiz and exam attempts, notes, and lab progress.",
-            "Operational data: session records, security events, and ordinary server logs such as request time, path, status code, and IP address.",
-            "Optional Google sign-in data: the account identifier, email address, and display name Google returns after you approve the connection.",
+            "Local study data: flashcard schedules, quiz and exam attempts, lab progress, notes, checklists, and lesson completion, saved in this browser's localStorage.",
+            "Operational data: ordinary server logs such as request time, path, status code, and IP address, used for security and reliability.",
+            "No account data: no email address, password, or third-party profile is collected.",
           ],
         },
         {
           heading: "Why we use it",
           body: [
-            "Account data authenticates you. Study data drives your dashboard, review schedule, exam history, and progress tracking. Operational data keeps the service secure, diagnoses failures, and limits abuse.",
-            "We do not sell personal data, and we do not use your notes or study history for advertising.",
+            "Local study data powers your dashboard, review schedule, exam history, and progress tracking without sending it to a server.",
+            "Operational data keeps the service secure, diagnoses failures, and limits abuse. We do not sell personal data or use study history for advertising.",
           ],
         },
         {
-          heading: "Cookies",
+          heading: "Cookies and local storage",
           body: [
-            "Netlingu sets a signed session cookie so you stay signed in, and a CSRF cookie that protects state-changing requests. These are required for the service to work.",
-            "Google sign-in may set its own cookies while you are on Google's domain. Those are governed by Google's policies.",
+            "Netlingu stores appearance and language preferences in local storage so the interface keeps your choices. Study progress is also kept there.",
+            "You can clear this data at any time through your browser settings. Clearing site data removes your progress.",
           ],
         },
         {
           heading: "Sharing",
           body: [
-            "We share data only with infrastructure needed to operate the service, such as the hosting provider, or when required by law. Administrators on this deployment can see account-level content and usage needed to operate and support the platform.",
+            "We share data only with the infrastructure needed to serve the site, such as the hosting provider, or when required by law. No account-level content exists to share.",
           ],
         },
         {
           heading: "Retention and your choices",
           body: [
-            "Study records stay while your account is open. You can delete notes and checklist progress in the app. To export or delete your account data, email the address below; we will confirm what was removed.",
-            "Deleting an account removes your personal study records. Security and aggregate records may be retained for a limited period where needed to investigate abuse or meet legal obligations.",
+            "Your study data stays in this browser until you clear it. There is no server-side account or study record to export or delete.",
+            "Server logs are retained only as long as needed to investigate abuse or meet legal obligations.",
           ],
         },
         {
           heading: "Security",
           body: [
-            "Passwords are stored as scrypt hashes, sessions are signed and expiring, and state-changing API calls require a CSRF token. No system is perfectly secure, so use a unique password and tell us promptly if you suspect unauthorised access.",
+            "The site is served over HTTPS in production and does not accept accounts or passwords. No system is perfectly secure, so keep your browser and device up to date.",
           ],
         },
       ],
@@ -231,15 +237,15 @@ function createApp(options = {}) {
         "The rules for using Netlingu, the limits of the service, and who owns what.",
       sections: [
         {
-          heading: "Your account",
+          heading: "Open access",
           body: [
-            "You need an account to use the study workspace. Provide accurate details, keep your credentials private, and accept responsibility for activity performed through your account. One person should not share an account.",
+            "The study workspace is open without an account. Progress is stored in your own browser, so using a private window or clearing site data starts a fresh record.",
           ],
         },
         {
           heading: "Acceptable use",
           body: [
-            "Use Netlingu for lawful study and practice. Do not attempt to break authentication, probe other accounts, overload the service, scrape it at scale, upload malware, or use it to harass anyone.",
+            "Use Netlingu for lawful study and practice. Do not overload the service, scrape it at scale, upload malware, or use it to harass anyone.",
           ],
         },
         {
@@ -250,10 +256,10 @@ function createApp(options = {}) {
           ],
         },
         {
-          heading: "Your content",
+          heading: "Your notes",
           body: [
-            "You keep ownership of the notes and other material you create. You grant Netlingu permission to store and display that material back to you as part of the service.",
-            "Imported or licensed third-party material remains subject to its own rights. Administrators must keep restricted material private unless they have the right to publish it.",
+            "Notes and checklist progress you create stay in your browser. Netlingu does not receive or store them on the server.",
+            "Bundled third-party or licensed material remains subject to its own rights and may not be redistributed.",
           ],
         },
         {
@@ -272,7 +278,7 @@ function createApp(options = {}) {
         {
           heading: "Ending access",
           body: [
-            "You may stop using the service at any time. We may suspend an account that abuses the platform, threatens other users, or breaks these terms. Where practical, we will explain the reason.",
+            "You may stop using the service at any time by clearing site data or leaving the site. We may block abusive traffic that threatens the platform.",
           ],
         },
       ],
@@ -286,32 +292,32 @@ function createApp(options = {}) {
         {
           heading: "Nothing is charged today",
           body: [
-            "Netlingu accounts are free during early access. No payment details are collected and no subscription is created, so there is nothing to refund.",
+            "Netlingu is free and open during early access. No payment details are collected and no subscription is created, so there is nothing to refund.",
           ],
         },
         {
           heading: "When paid plans begin",
           body: [
             "Paid plans will show the price and billing period before you confirm. New subscribers will get a clear cancellation window, and annual plans will include a stated refund window for the unused portion unless local law requires more.",
-            "If billing starts while your account is open, you will be asked to opt in. Silence is not consent and we will not charge an existing free account automatically.",
+            "If billing starts, you will be asked to opt in. Silence is not consent and no existing visitor will be charged automatically.",
           ],
         },
         {
           heading: "Cancellation",
           body: [
-            "Once billing is live, cancelling stops the next renewal and keeps access until the end of the paid period. Deleting your account does not automatically cancel a paid subscription, so cancel first and then delete if that is your intent.",
+            "Once billing is live, cancelling stops the next renewal and keeps access until the end of the paid period.",
           ],
         },
         {
           heading: "Billing mistakes",
           body: [
-            "If you are charged in error, contact us within 30 days with the account email and the payment reference. Verified duplicate or mistaken charges are refunded to the original payment method.",
+            "If you are charged in error, contact us within 30 days with the payment reference. Verified duplicate or mistaken charges are refunded to the original payment method.",
           ],
         },
         {
           heading: "Chargebacks",
           body: [
-            "Please contact us before opening a chargeback. A chargeback freezes the account while the payment provider investigates, which interrupts study access for no benefit if the issue can be settled directly.",
+            "Please contact us before opening a chargeback. A chargeback freezes the payment while the provider investigates, which interrupts access for no benefit if the issue can be settled directly.",
           ],
         },
       ],
@@ -324,49 +330,49 @@ function createApp(options = {}) {
     });
   }
 
-  app.get("/login", (req, res) => {
-    if (req.user) return res.redirect("/app");
-    authRoutes.renderAuthPage({ db, config }, req, res, {
-      mode: "login",
-      errorCode: req.query.error,
+  if (authRoutesEnabled) {
+    app.get("/login", (req, res) => {
+      if (req.user) return res.redirect("/app");
+      authRoutes.renderAuthPage({ db, config }, req, res, {
+        mode: "login",
+        errorCode: req.query.error,
+      });
     });
-  });
 
-  app.get("/dev-login", (req, res) => {
-    if (!config.devLogin || config.isProduction) return res.sendStatus(404);
-    if (req.user) return res.redirect("/app");
-    res.set("Cache-Control", "no-store");
-    res.render("dev-login", {
-      csrf: issueCsrfCookie(req, res, config),
+    app.get("/dev-login", (req, res) => {
+      if (!config.devLogin || config.isProduction) return res.sendStatus(404);
+      if (req.user) return res.redirect("/app");
+      res.set("Cache-Control", "no-store");
+      res.render("dev-login", {
+        csrf: issueCsrfCookie(req, res, config),
+      });
     });
-  });
 
-  app.get("/register", (req, res) => {
-    if (req.user) return res.redirect("/app");
-    authRoutes.renderAuthPage({ db, config }, req, res, {
-      mode: "register",
-      errorCode: req.query.error,
+    app.get("/register", (req, res) => {
+      if (req.user) return res.redirect("/app");
+      authRoutes.renderAuthPage({ db, config }, req, res, {
+        mode: "register",
+        errorCode: req.query.error,
+      });
     });
-  });
 
-  const authLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000,
-    limit: 60,
-    standardHeaders: "draft-8",
-    legacyHeaders: false,
-    // Challenges are fetched repeatedly by the page and its refresh control;
-    // letting those GETs consume the sign-in attempt budget would lock out
-    // shared networks. POST attempts are still limited.
-    skip: (req) =>
-      config.env === "test" ||
-      (req.method === "GET" && req.originalUrl.startsWith("/auth/captcha")),
-    message: { error: "Too many sign-in attempts. Try again later." },
-  });
-  app.use(
-    "/auth",
-    authLimiter,
-    authRoutes({ db, config }),
-  );
+    const authLimiter = rateLimit({
+      windowMs: 15 * 60 * 1000,
+      limit: 60,
+      standardHeaders: "draft-8",
+      legacyHeaders: false,
+      // Challenges are fetched repeatedly by the page and its refresh control;
+      // letting those GETs consume the sign-in attempt budget would lock out
+      // shared networks. POST attempts are still limited.
+      skip: (req) =>
+        config.env === "test" ||
+        (req.method === "GET" && req.originalUrl.startsWith("/auth/captcha")),
+      message: { error: "Too many sign-in attempts. Try again later." },
+    });
+    app.use("/auth", authLimiter, authRoutes({ db, config }));
+  } else {
+    app.get(["/login", "/register"], (_req, res) => res.redirect("/app"));
+  }
 
   app.get("/api/me", (req, res) => {
     res.json({
@@ -382,19 +388,25 @@ function createApp(options = {}) {
   app.use("/api/notes", require("./routes/notes")({ db }));
   app.use("/api", require("./routes/learn")({ db, content }));
 
-  const adminLimiter = rateLimit({
-    windowMs: 60 * 60 * 1000,
-    limit: 120,
-    standardHeaders: "draft-8",
-    legacyHeaders: false,
-    skip: () => config.env === "test",
-    message: { error: "Too many admin operations. Try again later." },
-  });
-  app.use(
-    "/api/admin",
-    adminLimiter,
-    require("./routes/admin")({ db, config }),
-  );
+  if (authRoutesEnabled) {
+    const adminLimiter = rateLimit({
+      windowMs: 60 * 60 * 1000,
+      limit: 120,
+      standardHeaders: "draft-8",
+      legacyHeaders: false,
+      skip: () => config.env === "test",
+      message: { error: "Too many admin operations. Try again later." },
+    });
+    app.use(
+      "/api/admin",
+      adminLimiter,
+      require("./routes/admin")({ db, config }),
+    );
+  } else {
+    app.use("/api/admin", (_req, res) =>
+      res.status(404).json({ error: "Not found" }),
+    );
+  }
 
   app.use("/app", (req, res) => {
     res.render("app", {
@@ -403,11 +415,15 @@ function createApp(options = {}) {
     });
   });
 
-  app.use("/admin", requireAdmin, (req, res) => {
-    res.render("app", {
-      user: req.user,
+  if (authRoutesEnabled) {
+    app.use("/admin", requireAdmin, (req, res) => {
+      res.render("app", {
+        user: req.user,
+      });
     });
-  });
+  } else {
+    app.get("/admin", (_req, res) => res.redirect("/app"));
+  }
 
   app.use((req, res) => {
     if (req.path.startsWith("/api/")) {

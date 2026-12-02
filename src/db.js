@@ -1339,7 +1339,12 @@ function createDatabase(dataDir, options = {}) {
   fs.mkdirSync(dataDir, { recursive: true });
   const libraryDir = path.join(dataDir, "library");
   fs.mkdirSync(libraryDir, { recursive: true });
-  const db = new DatabaseSync(path.join(dataDir, "netlingu.db"));
+  // The public site keeps content in process memory: every restart re-seeds
+  // from the bundled curriculum, and there is no database file to manage.
+  const databasePath = options.memory
+    ? ":memory:"
+    : path.join(dataDir, "netlingu.db");
+  const db = new DatabaseSync(databasePath);
   ensureCaptchaSchema(db);
   db.exec(SCHEMA);
   ensureLabColumns(db);

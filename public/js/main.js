@@ -154,13 +154,6 @@ const ROUTES = [
     load: () => loadView("./views/notes.js"),
     view: "render",
   },
-  {
-    pattern: /^\/admin\/?$/,
-    nav: "admin",
-    role: "admin",
-    load: () => loadView("./views/admin.js"),
-    view: "render",
-  },
 ];
 
 let currentUser = null;
@@ -279,17 +272,6 @@ async function renderRoute(options = {}) {
 
   runCleanup();
   closeSidebar();
-  if (matched.route.role && currentUser?.role !== matched.route.role) {
-    setActiveNav("");
-    viewElement.innerHTML = `
-      <div class="empty">
-        <strong>Admin access only</strong>
-        <p>This area is limited to administrator accounts.</p>
-        <a class="btn btn-small btn-primary mt-16" href="/app" data-link>Back to dashboard</a>
-      </div>
-    `;
-    return;
-  }
   setActiveNav(matched.route.nav);
   window.scrollTo(0, 0);
 

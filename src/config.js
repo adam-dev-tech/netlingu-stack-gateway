@@ -41,6 +41,9 @@ module.exports = {
   libraryDir,
   databasePath: path.join(dataDir, "netlingu.db"),
   seed: envBool("SEED_PUBLIC_CONTENT", true),
+  // No SQLite file or external database: content is seeded into process memory
+  // on boot and every visitor's progress lives in their own browser.
+  memoryDatabase: envBool("MEMORY_DB", true),
   devLogin: envBool(
     "DEV_LOGIN",
     (process.env.NODE_ENV || "development") !== "production",
