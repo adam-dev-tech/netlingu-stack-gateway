@@ -11,7 +11,9 @@ function envBool(name, fallback = false) {
 
 const port = Number(process.env.PORT || 3000);
 const publicOrigin =
-  process.env.PUBLIC_ORIGIN || `http://localhost:${port}`;
+  process.env.PUBLIC_ORIGIN ||
+  process.env.RENDER_EXTERNAL_URL ||
+  `http://localhost:${port}`;
 
 const dataDir = path.resolve(process.env.DATA_DIR || path.join(root, "data"));
 const uploadDir = path.join(dataDir, "uploads");

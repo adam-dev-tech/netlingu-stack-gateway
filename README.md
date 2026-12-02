@@ -119,6 +119,26 @@ npm test       # node --test
 
 The test suite creates its own temporary data directory, so it never touches `./data`.
 
+## Deploy on Render
+
+The repo ships a Render blueprint (`render.yaml`) that builds `Containerfile` and keeps
+SQLite, uploads, and the library on a persistent disk mounted at `/var/data`.
+
+1. In the Render dashboard, choose **New → Blueprint** and connect
+   `adam-dev-tech/netlingu-stack-gateway`.
+2. Apply the blueprint. Render creates the service, sets `DATA_DIR=/var/data`, enables
+   trusted proxy and secure cookies, and deploys on every push to `main`.
+3. After the first deploy, add values for `ADMIN_EMAILS`, `GOOGLE_CLIENT_ID`, and
+   `GOOGLE_CLIENT_SECRET` if you want Google sign-in.
+4. Set the Google OAuth redirect URI to
+   `https://<service-name>.onrender.com/auth/google/callback`.
+
+`PUBLIC_ORIGIN` is optional on Render: the app falls back to `RENDER_EXTERNAL_URL`.
+Persistent disks require a paid instance type (the blueprint uses `starter`); the free
+plan does not support them, so SQLite data would reset on each deploy.
+
+`.github/workflows/ci.yml` runs `npm test` on every push and pull request.
+
 ## Google sign-in
 
 Public sign-in uses Google OAuth 2.0 with state and PKCE. ID tokens are verified with

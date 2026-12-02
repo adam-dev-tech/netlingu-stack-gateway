@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: netlingu-stack-gateway
+    runtime: docker
+    dockerfilePath: ./Containerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: TRUST_PROXY
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DEV_LOGIN
+        value: "false"
+      - key: SEED_PUBLIC_CONTENT
+        value: "true"
+      - key: SESSION_DAYS
+        value: "30"
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+    disk:
+      name: netlingu-data
+      mountPath: /var/data
+      sizeGB: 1
