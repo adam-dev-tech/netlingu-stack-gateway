@@ -43,16 +43,23 @@ export async function list(container, ctx) {
       `
     : emptyState(
         "No decks yet",
-        "Create a private deck and add your first card, or wait for an admin to publish one.",
+        ctx.user.guest
+          ? "Decks published by the site owner appear here."
+          : "Create a private deck and add your first card, or wait for an admin to publish one.",
       );
 
   container.innerHTML = html`
     ${pageHead(
       "Decks",
       "Spaced-repetition decks across the material you are studying.",
-      html`<button class="btn btn-primary" type="button" id="toggle-new-deck">New deck</button>`,
+      ctx.user.guest
+        ? ""
+        : html`<button class="btn btn-primary" type="button" id="toggle-new-deck">New deck</button>`,
     )}
 
+    ${ctx.user.guest
+      ? ""
+      : html`
     <section class="panel ${decks.length ? "mb-0" : "mt-24"}" aria-labelledby="new-deck-title">
       <details id="new-deck-panel">
         <summary class="row-between cursor-pointer">
@@ -77,6 +84,7 @@ export async function list(container, ctx) {
         </form>
       </details>
     </section>
+    `}
 
     <div class="mt-24">${grid}</div>
   `;

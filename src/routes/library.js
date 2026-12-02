@@ -1,7 +1,7 @@
 const path = require("node:path");
 const express = require("express");
 
-const { requireAuth } = require("../auth");
+const { attachGuest } = require("../auth");
 const {
   documentScope,
   canViewDocument,
@@ -28,7 +28,7 @@ function documentMeta(row) {
 
 module.exports = function libraryRoutes({ db, config }) {
   const router = express.Router();
-  router.use(requireAuth);
+  router.use(attachGuest);
 
   router.get("/", (req, res) => {
     const scope = documentScope(req.user, "doc");

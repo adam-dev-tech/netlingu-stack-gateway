@@ -24,6 +24,7 @@
   let activeIndex = slides.findIndex((slide) => slide.getAttribute("aria-hidden") !== "true");
   let manuallyPaused = motionPreference.matches;
   let interactionPaused = false;
+  let inView = !("IntersectionObserver" in window);
   let timer;
 
   if (activeIndex < 0) activeIndex = 0;
@@ -32,6 +33,7 @@
     return (
       !manuallyPaused &&
       !interactionPaused &&
+      inView &&
       !document.hidden &&
       !motionPreference.matches
     );
@@ -113,6 +115,17 @@
     }
   });
   document.addEventListener("visibilitychange", syncTimer);
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((entry) => entry.isIntersecting);
+        syncTimer();
+      },
+      { threshold: 0.2 },
+    );
+    observer.observe(carousel);
+  }
 
   if (motionPreference.addEventListener) {
     motionPreference.addEventListener("change", (event) => {

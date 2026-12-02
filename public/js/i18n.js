@@ -25,8 +25,10 @@
     const current = node.nodeValue || "";
     const rendered = state && current === state.rendered ? state.source : current;
     const leading = rendered.match(/^\s*/)?.[0] || "";
-    const trailing = rendered.match(/\s*$/)?.[0] || "";
-    const source = rendered.slice(leading.length, rendered.length - trailing.length);
+    const rest = rendered.slice(leading.length);
+    const trailing = rest.match(/\s*$/)?.[0] || "";
+    const source = rest.slice(0, rest.length - trailing.length);
+    if (!source) return;
     const lookup = source.replace(/\s+/g, " ").trim();
     const translated = locale === "id" ? strings[lookup] || source : source;
     const next = `${leading}${translated}${trailing}`;

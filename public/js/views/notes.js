@@ -34,7 +34,7 @@ export async function render(container, ctx) {
         <div class="panel-head">
           <div>
             <h2 id="note-editor-title">${note ? "Edit note" : "New note"}</h2>
-            <p>${note ? `Last updated ${formatRelative(note.updated_at)}` : "Private to your account."}</p>
+            <p>${note ? `Last updated ${formatRelative(note.updated_at)}` : (ctx.user.guest ? "Private to this browser." : "Private to your account.")}</p>
           </div>
           ${note
             ? html`<button class="btn btn-small btn-danger" type="button" id="delete-note">Delete</button>`

@@ -9,250 +9,626 @@
     <script src="/js/appearance.js?v=<%= assetVersion %>"></script>
     <script src="/js/i18n.js?v=<%= assetVersion %>" defer></script>
     <script src="/js/landing-features.js?v=<%= assetVersion %>" defer></script>
+    <script src="/js/landing-journey.js?v=<%= assetVersion %>" defer></script>
     <link rel="stylesheet" href="/styles.css?v=<%= assetVersion %>">
     <link rel="stylesheet" href="/theme-apple.css?v=<%= assetVersion %>">
+    <link rel="stylesheet" href="/landing.css?v=<%= assetVersion %>">
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="icon" href="/favicon.png?v=<%= assetVersion %>" type="image/png" sizes="64x64">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=<%= assetVersion %>">
   </head>
-  <body class="landing-body">
+  <body class="landing-body nl-landing nl-landing-home">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="landing-header">
-      <a class="brand" href="/" aria-label="Netlingu home" title="Netlingu">
-        <img
-          class="brand-logo"
-          src="/brand-logo.png?v=<%= assetVersion %>"
-          alt="Netlingu"
-          width="101"
-          height="36"
-          decoding="async"
-        >
-      </a>
-      <nav class="landing-nav" aria-label="Account">
-        <span class="header-badge mono">CCNA · MTCNA</span>
-        <%- include("partials/appearance-control") %>
-        <a class="landing-nav-link" href="/pricing">Pricing</a>
-        <a class="landing-nav-link" href="/login">Sign in</a>
-        <a class="landing-nav-cta" href="/register">Create account</a>
-      </nav>
+
+    <header class="nl-topbar">
+      <div class="nl-shell nl-topbar-inner">
+        <a class="brand nl-brand" href="/" aria-label="Netlingu home" title="Netlingu">
+          <img
+            class="brand-logo"
+            src="/brand-logo.png?v=<%= assetVersion %>"
+            alt="Netlingu"
+            width="101"
+            height="36"
+            decoding="async"
+          >
+        </a>
+
+        <nav class="nl-nav" aria-label="Main navigation">
+          <a href="#method">Method</a>
+          <a href="#curriculum">Curriculum</a>
+          <a href="#lesson">Lesson</a>
+          <a href="#inside">Features</a>
+          <a href="/pricing">Pricing</a>
+        </nav>
+
+        <div class="nl-tools">
+          <span class="nl-header-tag">CCNA · MTCNA</span>
+          <%- include("partials/appearance-control") %>
+          <a class="nl-signin" href="/login">Sign in</a>
+          <a class="nl-btn nl-btn-primary" href="/app">Open study lab</a>
+        </div>
+      </div>
     </header>
 
-    <main id="main" class="landing-main">
-      <section class="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title">Learn networking<br><span class="hero-accent">by building and testing.</span></h1>
-        <p class="hero-lede">
-          Prepare for CCNA and MTCNA with guided Markdown lessons, interactive
-          network visuals, spaced-repetition flashcards, timed exams, break-fix
-          scenarios, and tracked labs.
-        </p>
+    <main id="main" class="nl-shell">
+      <section class="nl-hero" aria-labelledby="hero-title">
+        <div class="nl-hero-copy">
+          <p class="nl-kicker">CCNA AND MTCNA STUDY</p>
+          <h1 id="hero-title">Learn networking<br><mark>by tracing every packet.</mark></h1>
+          <p class="nl-lede">
+            Prepare for CCNA and MTCNA with guided Markdown lessons, interactive
+            network visuals, spaced-repetition flashcards, timed exams, break-fix
+            scenarios, and tracked labs.
+          </p>
 
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/register">Create free account</a>
-          <a class="btn btn-ghost" href="/login">Sign in</a>
-          <% if (googleConfigured) { %>
-            <a class="btn btn-google" href="/auth/google">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                <path fill="#777770" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
-                <path fill="#777770" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/>
-                <path fill="#d4aa00" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.6V6.7H1.4a12 12 0 0 0 0 10.8l4-3.1z"/>
-                <path fill="#777770" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A11.5 11.5 0 0 0 12 0 12 12 0 0 0 1.4 6.7l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/>
-              </svg>
-              Continue with Google
-            </a>
+          <div class="nl-actions">
+            <a class="nl-btn nl-btn-primary" href="/app">Start studying free</a>
+            <a class="nl-btn nl-btn-ghost" href="/login">Sign in</a>
+            <% if (googleConfigured) { %>
+              <a class="nl-btn nl-btn-google" href="/auth/google">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path fill="#777770" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
+                  <path fill="#777770" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/>
+                  <path fill="#d4aa00" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.6V6.7H1.4a12 12 0 0 0 0 10.8l4-3.1z"/>
+                  <path fill="#777770" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A11.5 11.5 0 0 0 12 0 12 12 0 0 0 1.4 6.7l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/>
+                </svg>
+                Continue with Google
+              </a>
+            <% } %>
+          </div>
+
+          <% if (error) { %>
+            <p class="nl-error" role="alert"><%= error %></p>
           <% } %>
+
+          <ul class="nl-hero-points">
+            <li>Guided CCNA and MTCNA paths</li>
+            <li>Labs with verification steps</li>
+            <li>Timed exams and break-fix drills</li>
+          </ul>
         </div>
 
-        <% if (error) { %>
-          <p class="form-error" role="alert"><%= error %></p>
-        <% } %>
-
-      </section>
-
-      <section class="landing-method" aria-labelledby="method-title">
-        <div class="section-heading">
-          <p class="eyebrow mono">LEARN. PRACTICE. VERIFY.</p>
-          <h2 id="method-title">Turn each topic into a working skill.</h2>
-          <p class="muted">Read a concept, see packet flow, configure a lab, then explain the fault you find.</p>
-        </div>
-        <div class="method-steps">
-          <article><span>01 / LEARN</span><h3>Read the Markdown lesson</h3><p>Short explanations, diagrams, command examples, and checkpoints keep each topic focused.</p></article>
-          <article><span>02 / PRACTICE</span><h3>Recall it from memory</h3><p>Flashcards and quizzes find the gaps before they become exam-day surprises.</p></article>
-          <article><span>03 / BUILD</span><h3>Configure a working network</h3><p>Follow Cisco IOS and MikroTik RouterOS labs with verification commands at every step.</p></article>
-          <article><span>04 / TROUBLESHOOT</span><h3>Explain what went wrong</h3><p>Break-fix scenarios turn show output and symptoms into a repeatable diagnosis.</p></article>
-        </div>
-      </section>
-      <section class="markdown-showcase" aria-labelledby="markdown-title">
-        <div class="markdown-copy">
-          <p class="eyebrow mono">HOW LESSONS ARE ORGANIZED</p><h2 id="markdown-title">Read each topic as a structured Markdown lesson.</h2>
-          <p class="muted">Lessons are organized like practical field notes: clear headings, scannable tables, safe code blocks, callouts, and a next step when you finish.</p>
-          <a class="btn btn-ghost" href="/app/paths">View CCNA and MTCNA paths</a>
-        </div>
-        <article class="lesson-preview" aria-label="Sample Markdown lesson">
-          <div class="lesson-toolbar"><span><i></i><i></i><i></i> lesson.md</span><span>CCNA · SWITCHING</span></div>
-          <div class="lesson-content"><p class="lesson-kicker">03: SWITCHING FUNDAMENTALS</p><h3>VLANs separate broadcast domains</h3><p>A VLAN lets one physical switch carry multiple logical networks. Access ports connect endpoints; trunks carry tagged traffic between network devices.</p><div class="lesson-callout"><strong>Remember</strong><br>A trunk is a link. A VLAN is a logical broadcast domain.</div><div class="lesson-table"><span>Port mode</span><span>Typical use</span><b>Access</b><span>Endpoint to switch</span><b>Trunk</b><span>Switch to switch</span></div><pre><code>interface gi0/1
- switchport mode trunk
- switchport trunk allowed vlan 10,20</code></pre><p class="lesson-check">✓ Checkpoint: Which port mode carries multiple VLANs?</p></div>
-        </article>
-      </section>
-      <section class="path-preview" aria-labelledby="path-title">
-        <div><p class="eyebrow mono">START WITH A REAL GOAL</p><h2 id="path-title">Choose your next certification step.</h2></div>
-        <div class="path-cards"><article><span class="path-tag">CISCO</span><h3>CCNA foundations</h3><p>Addressing · switching · routing · operations</p><a href="/app/paths">View CCNA path</a></article><article><span class="path-tag">MIKROTIK</span><h3>MTCNA foundations</h3><p>RouterOS · DHCP · NAT · firewall · wireless</p><a href="/app/paths">View MTCNA path</a></article><article><span class="path-tag">PRACTICAL</span><h3>Network security</h3><p>Segmentation · remote access · monitoring</p><a href="/app/paths">View security path</a></article></div>
-      </section>
-
-      <section
-        class="feature-carousel"
-        id="how-it-works"
-        aria-labelledby="features-title"
-        aria-roledescription="carousel"
-        data-feature-carousel
-      >
-        <h2 id="features-title" class="sr-only">Platform features</h2>
-        <div
-          class="feature-carousel-viewport"
-          id="feature-carousel-viewport"
-          data-feature-viewport
-          aria-live="off"
-        >
-          <div class="feature-carousel-track" data-feature-track>
-            <div
-              class="feature-carousel-slide"
-              data-feature-slide
-              role="group"
-              aria-roledescription="slide"
-              aria-label="Features 1 to 3 of 10"
-              aria-hidden="false"
-            >
-              <article class="feature-card" data-feature-card>
-                <span class="feature-index mono">01</span>
-                <h3>Guided learning paths</h3>
-                <p>Work through ordered CCNA, MTCNA, and security lessons in a clean Markdown reader, with tables, callouts, and progress saved per account.</p>
-              </article>
-              <article class="feature-card" data-feature-card>
-                <span class="feature-index mono">02</span>
-                <h3>Visual modules</h3>
-                <p>Step through encapsulation, TCP handshakes, subnetting, VLAN trunks, and OSPF adjacency with short animated explanations.</p>
-              </article>
-              <article class="feature-card" data-feature-card>
-                <span class="feature-index mono">03</span>
-                <h3>Spaced repetition</h3>
-                <p>Review only what is due, rate recall honestly, and let a simplified SM-2 schedule keep the queue honest.</p>
-              </article>
+        <div class="nl-journey" data-journey>
+          <div class="nl-stage">
+            <div class="nl-stage-head">
+              <p class="nl-stage-kicker">Interactive walkthrough</p>
+              <div class="nl-stage-tools">
+                <button class="nl-mini-btn" type="button" data-journey-replay>Replay</button>
+                <button
+                  class="nl-mini-btn"
+                  type="button"
+                  data-journey-pause
+                >Pause</button>
+              </div>
             </div>
-            <div
-              class="feature-carousel-slide"
-              data-feature-slide
-              role="group"
-              aria-roledescription="slide"
-              aria-label="Features 4 to 6 of 10"
-              aria-hidden="true"
-              inert
-            >
-              <article class="feature-card" data-feature-card>
-                <span class="feature-index mono">04</span>
-                <h3>Timed practice exams</h3>
-                <p>Thirty-question exam-style runs with a live countdown, question navigator, automatic submission, and explanations after grading.</p>
-              </article>
-              <article class="feature-card" data-feature-card>
-                <span class="feature-index mono">05</span>
-                <h3>Break-fix scenarios</h3>
-                <p>Read the evidence from a broken network, form a diagnosis, then reveal the reasoning and log your attempts.</p>
-              </article>
-              <article class="feature-card" data-feature-card>
-                <span class="feature-index mono">06</span>
-                <h3>Hands-on build projects</h3>
-                <p>Open-ended briefs with interactive checklists, verification evidence, and completion that stays with your account.</p>
-              </article>
+
+            <div class="nl-hud" aria-hidden="true">
+              <div class="nl-chip">
+                <span class="nl-chip-label">PDU</span>
+                <span class="nl-chip-value" data-journey-pdu>Frame</span>
+              </div>
+              <div class="nl-chip">
+                <span class="nl-chip-label">Layer</span>
+                <span class="nl-chip-value" data-journey-layer>L2</span>
+              </div>
+              <div class="nl-chip">
+                <span class="nl-chip-label">Current hop</span>
+                <span class="nl-chip-value" data-journey-hop>Client</span>
+              </div>
             </div>
-            <div
-              class="feature-carousel-slide"
-              data-feature-slide
-              role="group"
-              aria-roledescription="slide"
-              aria-label="Features 7 to 9 of 10"
-              aria-hidden="true"
-              inert
-            >
-              <article class="feature-card" data-feature-card>
-                <span class="feature-index mono">07</span>
-                <h3>Cisco and MikroTik labs</h3>
-                <p>Track IOS and RouterOS labs with objectives, command walkthroughs, verification steps, and your own working notes.</p>
-              </article>
-              <article class="feature-card" data-feature-card>
-                <span class="feature-index mono">08</span>
-                <h3>Tools and topology sandbox</h3>
-                <p>Subnet and VLSM planners, wildcard and base converters, plus a drag-and-drop topology canvas that validates the design.</p>
-              </article>
-              <article class="feature-card" data-feature-card>
-                <span class="feature-index mono">09</span>
-                <h3>Library and notes</h3>
-                <p>Search across indexed PDFs, jump to the matching page, and keep a private notebook for commands and lab observations.</p>
-              </article>
+
+            <div class="nl-scene-wrap">
+              <svg
+                class="nl-scene"
+                viewBox="0 0 640 430"
+                role="img"
+                aria-labelledby="nl-scene-title nl-scene-desc"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <title id="nl-scene-title">Isometric packet journey</title>
+                <desc id="nl-scene-desc">A client sends a frame to a switch, then a packet through a router and firewall to a server, and the response returns to the client.</desc>
+                <defs>
+                  <pattern id="nl-grid" width="48" height="28" patternUnits="userSpaceOnUse">
+                    <path d="M0 14 L24 0 L48 14 L24 28 Z" fill="none" stroke="var(--nl-line)" stroke-width="1"/>
+                  </pattern>
+                  <radialGradient id="nl-grid-fade" cx="50%" cy="48%" r="62%">
+                    <stop offset="52%" stop-color="#ffffff" stop-opacity="1"/>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                  </radialGradient>
+                  <mask id="nl-grid-mask">
+                    <rect x="0" y="0" width="640" height="430" fill="url(#nl-grid-fade)"/>
+                  </mask>
+                </defs>
+
+                <g class="nl-grid" aria-hidden="true" mask="url(#nl-grid-mask)">
+                  <rect x="0" y="0" width="640" height="430" fill="url(#nl-grid)"/>
+                </g>
+
+                <g aria-hidden="true">
+                  <path class="nl-platform" d="M108 314 L156 336 L108 358 L60 336 Z"/>
+                  <path class="nl-platform" d="M230 290 L278 312 L230 334 L182 312 Z"/>
+                  <path class="nl-platform" d="M352 260 L400 282 L352 304 L304 282 Z"/>
+                  <path class="nl-platform" d="M464 230 L512 252 L464 274 L416 252 Z"/>
+                  <path class="nl-platform" d="M562 198 L610 220 L562 242 L514 220 Z"/>
+                </g>
+
+                <g class="nl-hops" aria-hidden="true">
+                  <path class="nl-hop-base" d="M108 300 C 148 276, 190 274, 230 282"/>
+                  <path class="nl-hop-fill" data-hop-fill="1" d="M108 300 C 148 276, 190 274, 230 282"/>
+
+                  <path class="nl-hop-base" d="M230 282 C 270 262, 312 252, 352 244"/>
+                  <path class="nl-hop-fill" data-hop-fill="2" d="M230 282 C 270 262, 312 252, 352 244"/>
+
+                  <path class="nl-hop-base" d="M352 244 C 390 232, 428 224, 464 218"/>
+                  <path class="nl-hop-fill" data-hop-fill="3" d="M352 244 C 390 232, 428 224, 464 218"/>
+
+                  <path class="nl-hop-base" d="M464 218 C 496 204, 528 196, 562 186"/>
+                  <path class="nl-hop-fill" data-hop-fill="4" d="M464 218 C 496 204, 528 196, 562 186"/>
+
+                  <path class="nl-hop-base nl-hop-return" d="M562 182 C 500 58, 150 58, 108 300"/>
+                  <path class="nl-hop-fill nl-hop-return" data-hop-fill="5" d="M562 182 C 500 58, 150 58, 108 300"/>
+                </g>
+
+                <g class="nl-device" data-device="client" aria-hidden="true">
+                  <circle class="nl-ping" cx="108" cy="306" r="5"/>
+                  <path class="nl-dev-face" d="M68 308 L108 328 L108 350 L68 330 Z"/>
+                  <path class="nl-dev-face nl-dev-face-right" d="M148 308 L108 328 L108 350 L148 330 Z"/>
+                  <path class="nl-dev-top" fill="var(--nl-mint)" d="M108 288 L148 308 L108 328 L68 308 Z"/>
+                  <path class="nl-dev-glyph" d="M108 297 L126 306 L108 315 L90 306 Z"/>
+                  <path class="nl-dev-glyph" d="M90 306 L126 306"/>
+                  <circle class="nl-dev-glyph-solid" cx="97" cy="306" r="1.5"/>
+                  <circle class="nl-dev-glyph-solid" cx="102" cy="306" r="1.5"/>
+                  <text class="nl-dev-label" x="108" y="376">YOU</text>
+                </g>
+
+                <g class="nl-device" data-device="switch" aria-hidden="true">
+                  <circle class="nl-ping" cx="230" cy="286" r="5"/>
+                  <path class="nl-dev-face" d="M192 288 L230 307 L230 325 L192 306 Z"/>
+                  <path class="nl-dev-face nl-dev-face-right" d="M268 288 L230 307 L230 325 L268 306 Z"/>
+                  <path class="nl-dev-top" fill="var(--nl-green-tile)" d="M230 269 L268 288 L230 307 L192 288 Z"/>
+                  <path class="nl-dev-glyph" d="M210 289 L250 289"/>
+                  <path class="nl-dev-glyph" d="M210 289 l 5 -3.5 M210 289 l 5 3.5"/>
+                  <path class="nl-dev-glyph" d="M250 289 l -5 -3.5 M250 289 l -5 3.5"/>
+                  <circle class="nl-dev-glyph-solid" cx="221" cy="293" r="1.4"/>
+                  <circle class="nl-dev-glyph-solid" cx="230" cy="298" r="1.4"/>
+                  <circle class="nl-dev-glyph-solid" cx="239" cy="293" r="1.4"/>
+                  <text class="nl-dev-label" x="230" y="352">SWITCH</text>
+                </g>
+
+                <g class="nl-device" data-device="router" aria-hidden="true">
+                  <circle class="nl-ping" cx="352" cy="250" r="5"/>
+                  <path class="nl-dev-face" d="M314 250 L352 269 L352 295 L314 276 Z"/>
+                  <path class="nl-dev-face nl-dev-face-right" d="M390 250 L352 269 L352 295 L390 276 Z"/>
+                  <path class="nl-dev-top" fill="var(--nl-violet)" d="M352 231 L390 250 L352 269 L314 250 Z"/>
+                  <path class="nl-dev-glyph" d="M334 250 L370 250"/>
+                  <path class="nl-dev-glyph" d="M334 250 l 5 -3.5 M334 250 l 5 3.5"/>
+                  <path class="nl-dev-glyph" d="M370 250 l -5 -3.5 M370 250 l -5 3.5"/>
+                  <path class="nl-dev-glyph" d="M352 236 L352 264"/>
+                  <path class="nl-dev-glyph" d="M352 236 l -3.5 5 M352 236 l 3.5 5"/>
+                  <path class="nl-dev-glyph" d="M352 264 l -3.5 -5 M352 264 l 3.5 -5"/>
+                  <text class="nl-dev-label" x="352" y="322">ROUTER</text>
+                </g>
+
+                <g class="nl-device" data-device="firewall" aria-hidden="true">
+                  <circle class="nl-ping" cx="464" cy="216" r="5"/>
+                  <path class="nl-dev-face" d="M428 216 L464 234 L464 264 L428 246 Z"/>
+                  <path class="nl-dev-face nl-dev-face-right" d="M500 216 L464 234 L464 264 L500 246 Z"/>
+                  <path class="nl-dev-top" fill="var(--nl-orange)" d="M464 198 L500 216 L464 234 L428 216 Z"/>
+                  <path class="nl-dev-glyph" d="M464 205 L476 210 L476 219 C476 226 471 230 464 232 C457 230 452 226 452 219 L452 210 Z"/>
+                  <path class="nl-dev-glyph" d="M458 217 L462 221 L470 212"/>
+                  <text class="nl-dev-label" x="464" y="292">FIREWALL</text>
+                </g>
+
+                <g class="nl-device" data-device="server" aria-hidden="true">
+                  <circle class="nl-ping" cx="562" cy="176" r="5"/>
+                  <path class="nl-dev-face" d="M528 176 L562 193 L562 231 L528 214 Z"/>
+                  <path class="nl-dev-face nl-dev-face-right" d="M596 176 L562 193 L562 231 L596 214 Z"/>
+                  <path class="nl-dev-top" fill="var(--nl-sand)" d="M562 159 L596 176 L562 193 L528 176 Z"/>
+                  <path class="nl-dev-glyph" d="M542 176 L578 176"/>
+                  <path class="nl-dev-glyph" d="M538 184 L574 184"/>
+                  <path class="nl-dev-glyph" d="M534 192 L570 192"/>
+                  <circle class="nl-dev-glyph-solid" cx="580" cy="176" r="1.6"/>
+                  <circle class="nl-dev-glyph-solid" cx="576" cy="184" r="1.6"/>
+                  <circle class="nl-dev-glyph-solid" cx="572" cy="192" r="1.6"/>
+                  <text class="nl-dev-label" x="562" y="260">SERVER</text>
+                </g>
+
+                <g data-packet aria-hidden="true">
+                  <circle class="nl-packet-halo" r="11"/>
+                  <circle class="nl-packet" r="4.5"/>
+                </g>
+              </svg>
             </div>
-            <div
-              class="feature-carousel-slide"
-              data-feature-slide
-              role="group"
-              aria-roledescription="slide"
-              aria-label="Feature 10 of 10"
-              aria-hidden="true"
-              inert
-            >
-              <article class="feature-card" data-feature-card>
-                <span class="feature-index mono">10</span>
-                <h3>Offline Cisco IOS simulator</h3>
-                <p>Practice common switch and router commands in an isolated browser console before using them in a real lab.</p>
-              </article>
+
+            <div class="nl-caption">
+              <div class="nl-step-panels" aria-live="polite" aria-atomic="true">
+                <article class="nl-step-panel" data-journey-panel>
+                  <p class="nl-step-count"><span>STEP</span> <span>01 / 06</span></p>
+                  <h2>Build the frame</h2>
+                  <p>The client wraps the request in a TCP segment, then an IP packet, then an Ethernet frame. The access switch only needs to read the frame header.</p>
+                </article>
+                <article class="nl-step-panel" data-journey-panel hidden>
+                  <p class="nl-step-count"><span>STEP</span> <span>02 / 06</span></p>
+                  <h2>Follow the frame</h2>
+                  <p>The frame reaches the access switch. The switch reads the destination MAC, checks its table, and forwards the frame out the correct port.</p>
+                </article>
+                <article class="nl-step-panel" data-journey-panel hidden>
+                  <p class="nl-step-count"><span>STEP</span> <span>03 / 06</span></p>
+                  <h2>Route the packet</h2>
+                  <p>The router removes the frame, reads the destination IP address, and looks up the best path in its routing table.</p>
+                </article>
+                <article class="nl-step-panel" data-journey-panel hidden>
+                  <p class="nl-step-count"><span>STEP</span> <span>04 / 06</span></p>
+                  <h2>Pass the firewall</h2>
+                  <p>The firewall checks the access rules. NAT then rewrites the private source address so the packet can leave the network.</p>
+                </article>
+                <article class="nl-step-panel" data-journey-panel hidden>
+                  <p class="nl-step-count"><span>STEP</span> <span>05 / 06</span></p>
+                  <h2>Server replies</h2>
+                  <p>The server returns a status code and headers. The response travels back with the source and destination reversed.</p>
+                </article>
+                <article class="nl-step-panel" data-journey-panel hidden>
+                  <p class="nl-step-count"><span>STEP</span> <span>06 / 06</span></p>
+                  <h2>Render the page</h2>
+                  <p>The client reassembles the response, verifies the checksums, and hands the HTML to the browser. The round trip is complete.</p>
+                </article>
+              </div>
+
+              <div class="nl-caption-actions">
+                <button class="nl-journey-btn" type="button" data-journey-back disabled>Back</button>
+                <button class="nl-journey-btn nl-journey-btn-primary" type="button" data-journey-next>Next</button>
+              </div>
+            </div>
+
+            <div class="nl-timeline">
+              <div class="nl-timeline-head">
+                <span>In this walkthrough</span>
+                <strong data-journey-count>01 / 06</strong>
+              </div>
+              <ol>
+                <li>
+                  <button type="button" data-journey-step="0" aria-label="Step 1: Build the frame">
+                    <span class="nl-timeline-dot">1</span>
+                    <span class="nl-timeline-label">Frame</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-journey-step="1" aria-label="Step 2: Follow the frame">
+                    <span class="nl-timeline-dot">2</span>
+                    <span class="nl-timeline-label">Switch</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-journey-step="2" aria-label="Step 3: Route the packet">
+                    <span class="nl-timeline-dot">3</span>
+                    <span class="nl-timeline-label">Router</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-journey-step="3" aria-label="Step 4: Pass the firewall">
+                    <span class="nl-timeline-dot">4</span>
+                    <span class="nl-timeline-label">Firewall</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-journey-step="4" aria-label="Step 5: Server replies">
+                    <span class="nl-timeline-dot">5</span>
+                    <span class="nl-timeline-label">Server</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-journey-step="5" aria-label="Step 6: Render the page">
+                    <span class="nl-timeline-dot">6</span>
+                    <span class="nl-timeline-label">Render</span>
+                  </button>
+                </li>
+              </ol>
             </div>
           </div>
         </div>
-        <div class="feature-carousel-controls" role="group" aria-label="Feature carousel controls">
-          <button
-            class="feature-carousel-control"
-            type="button"
-            data-feature-previous
-            aria-label="Previous feature group"
-            aria-controls="feature-carousel-viewport"
-          >Previous</button>
-          <button
-            class="feature-carousel-control"
-            type="button"
-            data-feature-toggle
-            aria-label="Pause automatic feature slides"
-            aria-controls="feature-carousel-viewport"
-          >Pause</button>
-          <button
-            class="feature-carousel-control"
-            type="button"
-            data-feature-next
-            aria-label="Next feature group"
-            aria-controls="feature-carousel-viewport"
-          >Next</button>
+      </section>
+
+      <section class="nl-section" id="method" aria-labelledby="method-title">
+        <div class="nl-section-head">
+          <p class="nl-eyebrow">LEARN. PRACTICE. VERIFY.</p>
+          <h2 id="method-title">Turn each topic into a working skill.</h2>
+          <p>Read a concept, see packet flow, configure a lab, then explain the fault you find.</p>
+        </div>
+        <ol class="nl-method-rail">
+          <li class="nl-method-step">
+            <span class="nl-step-index">01</span>
+            <span class="nl-step-tag">Learn</span>
+            <h3>Read the Markdown lesson</h3>
+            <p>Short explanations, diagrams, command examples, and checkpoints keep each topic focused.</p>
+          </li>
+          <li class="nl-method-step">
+            <span class="nl-step-index">02</span>
+            <span class="nl-step-tag">Practice</span>
+            <h3>Recall it from memory</h3>
+            <p>Flashcards and quizzes find the gaps before they become exam-day surprises.</p>
+          </li>
+          <li class="nl-method-step">
+            <span class="nl-step-index">03</span>
+            <span class="nl-step-tag">Build</span>
+            <h3>Configure a working network</h3>
+            <p>Follow Cisco IOS and MikroTik RouterOS labs with verification commands at every step.</p>
+          </li>
+          <li class="nl-method-step">
+            <span class="nl-step-index">04</span>
+            <span class="nl-step-tag">Troubleshoot</span>
+            <h3>Explain what went wrong</h3>
+            <p>Break-fix scenarios turn show output and symptoms into a repeatable diagnosis.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="nl-section" id="curriculum" aria-labelledby="curriculum-title">
+        <div class="nl-tracks-layout">
+          <div class="nl-tracks-intro">
+            <div class="nl-section-head">
+              <p class="nl-eyebrow">START WITH A REAL GOAL</p>
+              <h2 id="curriculum-title">Choose your next certification step.</h2>
+              <p>Each track keeps one goal in view: address the network, build it, then prove it works.</p>
+            </div>
+            <a class="nl-btn nl-btn-ghost" href="/app/paths">View CCNA and MTCNA paths</a>
+          </div>
+
+          <ul class="nl-tracks">
+            <li class="nl-track">
+              <span class="nl-track-tag">CISCO</span>
+              <div>
+                <h3>CCNA foundations</h3>
+                <p>Addressing · switching · routing · operations</p>
+              </div>
+              <a class="nl-track-link" href="/app/paths">
+                View CCNA path
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </li>
+            <li class="nl-track is-violet">
+              <span class="nl-track-tag">MIKROTIK</span>
+              <div>
+                <h3>MTCNA foundations</h3>
+                <p>RouterOS · DHCP · NAT · firewall · wireless</p>
+              </div>
+              <a class="nl-track-link" href="/app/paths">
+                View MTCNA path
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </li>
+            <li class="nl-track is-orange">
+              <span class="nl-track-tag">PRACTICAL</span>
+              <div>
+                <h3>Network security</h3>
+                <p>Segmentation · remote access · monitoring</p>
+              </div>
+              <a class="nl-track-link" href="/app/paths">
+                View security path
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <section class="landing-note panel" aria-labelledby="content-note">
+      <section class="nl-section" id="lesson" aria-labelledby="lesson-title">
+        <div class="nl-lesson-layout">
+          <div class="nl-lesson-copy">
+            <div class="nl-section-head">
+              <p class="nl-eyebrow">HOW LESSONS ARE ORGANIZED</p>
+              <h2 id="lesson-title">Read each topic as a structured Markdown lesson.</h2>
+              <p>Lessons are organized like practical field notes: clear headings, scannable tables, safe code blocks, callouts, and a next step when you finish.</p>
+            </div>
+            <a class="nl-btn nl-btn-ghost" href="/app/paths">View CCNA and MTCNA paths</a>
+          </div>
+
+          <article class="nl-lesson-window" aria-label="Sample Markdown lesson">
+            <div class="nl-window-bar">
+              <span class="nl-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="nl-window-file">lesson.md</span>
+              <span class="nl-window-tag">CCNA · SWITCHING</span>
+            </div>
+            <div class="nl-lesson-body">
+              <p class="nl-lesson-kicker">03: SWITCHING FUNDAMENTALS</p>
+              <h3>VLANs separate broadcast domains</h3>
+              <p>A VLAN lets one physical switch carry multiple logical networks. Access ports connect endpoints; trunks carry tagged traffic between network devices.</p>
+              <div class="nl-lesson-callout"><strong>Remember</strong><br>A trunk is a link. A VLAN is a logical broadcast domain.</div>
+              <div class="nl-lesson-table">
+                <span>Port mode</span><span>Typical use</span>
+                <b>Access</b><span>Endpoint to switch</span>
+                <b>Trunk</b><span>Switch to switch</span>
+              </div>
+              <pre class="nl-lesson-code"><code>interface gi0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20</code></pre>
+              <p class="nl-lesson-check"><span aria-hidden="true">✓</span> Checkpoint: Which port mode carries multiple VLANs?</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="nl-section nl-features" id="inside" aria-labelledby="features-title">
+        <div class="nl-section-head">
+          <p class="nl-eyebrow">Platform features</p>
+          <h2 id="features-title">Everything in one study loop.</h2>
+          <p>Ten tools share one account, one set of notes, and one progress trail.</p>
+        </div>
+
+        <div
+          class="feature-carousel"
+          aria-roledescription="carousel"
+          data-feature-carousel
+        >
+          <div
+            class="feature-carousel-viewport"
+            id="feature-carousel-viewport"
+            data-feature-viewport
+            aria-live="off"
+          >
+            <div class="feature-carousel-track" data-feature-track>
+              <div
+                class="feature-carousel-slide"
+                data-feature-slide
+                role="group"
+                aria-roledescription="slide"
+                aria-label="Features 1 to 3 of 10"
+                aria-hidden="false"
+              >
+                <article class="feature-card" data-feature-card>
+                  <span class="feature-index mono">01</span>
+                  <div>
+                    <h3>Guided learning paths</h3>
+                    <p>Work through ordered CCNA, MTCNA, and security lessons in a clean Markdown reader, with tables, callouts, and progress saved per account.</p>
+                  </div>
+                </article>
+                <article class="feature-card" data-feature-card>
+                  <span class="feature-index mono">02</span>
+                  <div>
+                    <h3>Visual modules</h3>
+                    <p>Step through encapsulation, TCP handshakes, subnetting, VLAN trunks, and OSPF adjacency with short animated explanations.</p>
+                  </div>
+                </article>
+                <article class="feature-card" data-feature-card>
+                  <span class="feature-index mono">03</span>
+                  <div>
+                    <h3>Spaced repetition</h3>
+                    <p>Review only what is due, rate recall honestly, and let a simplified SM-2 schedule keep the queue honest.</p>
+                  </div>
+                </article>
+              </div>
+              <div
+                class="feature-carousel-slide"
+                data-feature-slide
+                role="group"
+                aria-roledescription="slide"
+                aria-label="Features 4 to 6 of 10"
+                aria-hidden="true"
+                inert
+              >
+                <article class="feature-card" data-feature-card>
+                  <span class="feature-index mono">04</span>
+                  <div>
+                    <h3>Timed practice exams</h3>
+                    <p>Thirty-question exam-style runs with a live countdown, question navigator, automatic submission, and explanations after grading.</p>
+                  </div>
+                </article>
+                <article class="feature-card" data-feature-card>
+                  <span class="feature-index mono">05</span>
+                  <div>
+                    <h3>Break-fix scenarios</h3>
+                    <p>Read the evidence from a broken network, form a diagnosis, then reveal the reasoning and log your attempts.</p>
+                  </div>
+                </article>
+                <article class="feature-card" data-feature-card>
+                  <span class="feature-index mono">06</span>
+                  <div>
+                    <h3>Hands-on build projects</h3>
+                    <p>Open-ended briefs with interactive checklists, verification evidence, and completion that stays with your account.</p>
+                  </div>
+                </article>
+              </div>
+              <div
+                class="feature-carousel-slide feature-carousel-slide--pair"
+                data-feature-slide
+                role="group"
+                aria-roledescription="slide"
+                aria-label="Features 7 to 8 of 10"
+                aria-hidden="true"
+                inert
+              >
+                <article class="feature-card" data-feature-card>
+                  <span class="feature-index mono">07</span>
+                  <div>
+                    <h3>Cisco and MikroTik labs</h3>
+                    <p>Track IOS and RouterOS labs with objectives, command walkthroughs, verification steps, and your own working notes.</p>
+                  </div>
+                </article>
+                <article class="feature-card" data-feature-card>
+                  <span class="feature-index mono">08</span>
+                  <div>
+                    <h3>Tools and topology sandbox</h3>
+                    <p>Subnet and VLSM planners, wildcard and base converters, plus a drag-and-drop topology canvas that validates the design.</p>
+                  </div>
+                </article>
+              </div>
+              <div
+                class="feature-carousel-slide feature-carousel-slide--pair"
+                data-feature-slide
+                role="group"
+                aria-roledescription="slide"
+                aria-label="Features 9 to 10 of 10"
+                aria-hidden="true"
+                inert
+              >
+                <article class="feature-card" data-feature-card>
+                  <span class="feature-index mono">09</span>
+                  <div>
+                    <h3>Library and notes</h3>
+                    <p>Search across indexed PDFs, jump to the matching page, and keep a private notebook for commands and lab observations.</p>
+                  </div>
+                </article>
+                <article class="feature-card" data-feature-card>
+                  <span class="feature-index mono">10</span>
+                  <div>
+                    <h3>Offline Cisco IOS simulator</h3>
+                    <p>Practice common switch and router commands in an isolated browser console before using them in a real lab.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+          <div class="feature-carousel-controls" role="group" aria-label="Feature carousel controls">
+            <button
+              class="feature-carousel-control"
+              type="button"
+              data-feature-previous
+              aria-label="Previous feature group"
+              aria-controls="feature-carousel-viewport"
+            >Previous</button>
+            <button
+              class="feature-carousel-control"
+              type="button"
+              data-feature-toggle
+              aria-label="Pause automatic feature slides"
+              aria-controls="feature-carousel-viewport"
+            >Pause</button>
+            <button
+              class="feature-carousel-control"
+              type="button"
+              data-feature-next
+              aria-label="Next feature group"
+              aria-controls="feature-carousel-viewport"
+            >Next</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="nl-note" aria-labelledby="content-note">
         <div>
           <h2 id="content-note">Content stays under your control</h2>
-          <p class="muted">
+          <p>
             Public accounts see public decks, quizzes, labs, and documents. Imported
             CCNA, MTCNA, and Anki material is admin-only by default. An admin must
             deliberately mark an item public before anyone else can see it.
           </p>
         </div>
-        <span class="badge badge-admin mono">admin-gated</span>
+        <span class="nl-note-tag mono">admin-gated</span>
       </section>
     </main>
 
-    <footer class="landing-footer">
-      <img
-        class="footer-logo"
-        src="/brand-logo.png?v=<%= assetVersion %>"
-        alt="Netlingu"
-        width="73"
-        height="26"
-        decoding="async"
-      >
-      <span class="muted small">Built for deliberate practice. Original starter content included.</span>
-      <nav class="footer-links" aria-label="Legal and pricing">
+    <footer class="nl-shell nl-footer">
+      <span class="nl-footer-brand">
+        <img
+          class="footer-logo"
+          src="/brand-logo.png?v=<%= assetVersion %>"
+          alt="Netlingu"
+          width="73"
+          height="26"
+          decoding="async"
+        >
+        <span>Built for deliberate practice. Original starter content included.</span>
+      </span>
+      <nav class="nl-footer-links" aria-label="Site">
         <a href="/pricing">Pricing</a>
         <a href="/privacy">Privacy</a>
         <a href="/terms">Terms</a>

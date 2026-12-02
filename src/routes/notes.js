@@ -1,6 +1,6 @@
 const express = require("express");
 
-const { requireAuth } = require("../auth");
+const { requireAccount } = require("../auth");
 const { HttpError, text, optionalText } = require("../util");
 
 function noteShape(row) {
@@ -16,7 +16,7 @@ function noteShape(row) {
 
 module.exports = function noteRoutes({ db }) {
   const router = express.Router();
-  router.use(requireAuth);
+  router.use(requireAccount);
 
   router.get("/", (req, res) => {
     const rows = db

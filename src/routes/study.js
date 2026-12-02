@@ -1,8 +1,6 @@
 const express = require("express");
 
-const {
-  requireAuth,
-} = require("../auth");
+const { attachGuest, requireAccount } = require("../auth");
 const {
   isAdmin,
   deckScope,
@@ -34,9 +32,9 @@ function parseTags(value) {
 
 module.exports = function studyRoutes({ db }) {
   const router = express.Router();
-  router.use(requireAuth);
+  router.use(attachGuest);
 
-  router.get("/dashboard", (req, res) => {
+  router.get("/dashboard", requireAccount, (req, res) => {
     const user = req.user;
     const now = Date.now();
     const scope = deckScope(user, "d");
@@ -225,7 +223,7 @@ module.exports = function studyRoutes({ db }) {
     });
   });
 
-  router.post("/decks", (req, res) => {
+  router.post("/decks", requireAccount, (req, res) => {
     const user = req.user;
     const name = text(req.body?.name, { min: 1, max: 120, field: "name" });
     const description = optionalText(req.body?.description, {
@@ -244,7 +242,7 @@ module.exports = function studyRoutes({ db }) {
     res.status(201).json({ id: Number(result.lastInsertRowid) });
   });
 
-  router.patch("/decks/:id", (req, res) => {
+  router.patch("/decks/:id", requireAccount, (req, res) => {
     const deck = db.prepare("SELECT * FROM decks WHERE id = ?").get(req.params.id);
     if (!deck) throw new HttpError(404, "Deck not found");
     if (!canManageDeck(req.user, deck)) {
@@ -271,7 +269,7 @@ module.exports = function studyRoutes({ db }) {
     res.json({ ok: true });
   });
 
-  router.delete("/decks/:id", (req, res) => {
+  router.delete("/decks/:id", requireAccount, (req, res) => {
     const deck = db.prepare("SELECT * FROM decks WHERE id = ?").get(req.params.id);
     if (!deck) throw new HttpError(404, "Deck not found");
     if (!canManageDeck(req.user, deck)) {
@@ -311,7 +309,7 @@ module.exports = function studyRoutes({ db }) {
     });
   });
 
-  router.post("/decks/:id/cards", (req, res) => {
+  router.post("/decks/:id/cards", requireAccount, (req, res) => {
     const deck = db.prepare("SELECT * FROM decks WHERE id = ?").get(req.params.id);
     if (!deck) throw new HttpError(404, "Deck not found");
     if (!canManageDeck(req.user, deck)) {
@@ -330,7 +328,7 @@ module.exports = function studyRoutes({ db }) {
     res.status(201).json({ id: Number(result.lastInsertRowid) });
   });
 
-  router.patch("/cards/:id", (req, res) => {
+  router.patch("/cards/:id", requireAccount, (req, res) => {
     const card = db
       .prepare(
         `SELECT c.*, d.owner_id, d.visibility AS deck_visibility
@@ -361,7 +359,7 @@ module.exports = function studyRoutes({ db }) {
     res.json({ ok: true });
   });
 
-  router.delete("/cards/:id", (req, res) => {
+  router.delete("/cards/:id", requireAccount, (req, res) => {
     const card = db
       .prepare(
         `SELECT c.id, d.owner_id FROM cards c JOIN decks d ON d.id = c.deck_id WHERE c.id = ?`,
@@ -375,7 +373,29 @@ module.exports = function studyRoutes({ db }) {
     res.json({ ok: true });
   });
 
-  router.get("/review/queue", (req, res) => {
+  // Content-only card list. Anonymous clients use it to build their review
+  // queue from progress stored in the browser.
+  router.get("/review/cards", (req, res) => {
+    const scope = deckScope(req.user, "d");
+    const rows = db
+      .prepare(
+        `SELECT c.id, c.front, c.back, c.tags, c.deck_id, d.name AS deck_name
+         FROM cards c
+         JOIN decks d ON d.id = c.deck_id
+         WHERE c.status = 'published' AND ${scope.sql}
+         ORDER BY c.id`,
+      )
+      .all(...scope.params);
+    res.json({
+      cards: rows.map((card) => ({
+        ...card,
+        id: Number(card.id),
+        deck_id: Number(card.deck_id),
+      })),
+    });
+  });
+
+  router.get("/review/queue", requireAccount, (req, res) => {
     const user = req.user;
     const now = Date.now();
     const limit = Math.min(
@@ -421,7 +441,7 @@ module.exports = function studyRoutes({ db }) {
     });
   });
 
-  router.post("/review/:cardId", (req, res) => {
+  router.post("/review/:cardId", requireAccount, (req, res) => {
     const rating = integer(req.body?.rating, {
       min: 0,
       max: 3,

@@ -1,6 +1,6 @@
 const express = require("express");
 
-const { requireAuth } = require("../auth");
+const { attachGuest, requireAccount } = require("../auth");
 const { labScope, canViewLab, parseJsonArray } = require("../access");
 const { HttpError, oneOf, optionalText } = require("../util");
 
@@ -30,7 +30,7 @@ function serializeLab(lab) {
 
 module.exports = function labRoutes({ db }) {
   const router = express.Router();
-  router.use(requireAuth);
+  router.use(attachGuest);
 
   router.get("/", (req, res) => {
     const scope = labScope(req.user, "l");
@@ -88,7 +88,7 @@ module.exports = function labRoutes({ db }) {
     });
   });
 
-  router.put("/:id/progress", (req, res) => {
+  router.put("/:id/progress", requireAccount, (req, res) => {
     const lab = db.prepare("SELECT * FROM labs WHERE id = ?").get(req.params.id);
     if (!lab || !canViewLab(req.user, lab)) {
       throw new HttpError(404, "Lab not found");

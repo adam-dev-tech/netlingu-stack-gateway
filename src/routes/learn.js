@@ -2,7 +2,7 @@
 
 const express = require("express");
 
-const { requireAuth } = require("../auth");
+const { attachGuest, requireAccount } = require("../auth");
 const { HttpError } = require("../util");
 
 function percent(done, total) {
@@ -29,7 +29,7 @@ function contentFor(req, content) {
 
 module.exports = function learnRoutes({ db, content }) {
   const router = express.Router();
-  router.use(requireAuth);
+  router.use(attachGuest);
 
   router.get("/paths", (req, res) => {
     const localizedContent = contentFor(req, content);
@@ -59,6 +59,10 @@ module.exports = function learnRoutes({ db, content }) {
           estimatedHours: pathItem.estimatedHours,
           tags: pathItem.tags,
           lessonCount: pathItem.lessons.length,
+          lessons: pathItem.lessons.map((lesson) => ({
+            slug: lesson.slug,
+            title: lesson.title,
+          })),
           completedCount: done,
           percent: percent(done, pathItem.lessons.length),
           nextLesson: next ? { slug: next.slug, title: next.title } : null,
@@ -108,13 +112,15 @@ module.exports = function learnRoutes({ db, content }) {
     if (!found) throw new HttpError(404, "Lesson not found");
     const { path: pathItem, lesson, index, previous, next } = found;
 
-    db.prepare(
-      `INSERT INTO lesson_progress
-         (user_id, path_slug, lesson_slug, completed_at, viewed_at)
-       VALUES (?, ?, ?, NULL, ?)
-       ON CONFLICT(user_id, path_slug, lesson_slug)
-       DO UPDATE SET viewed_at = excluded.viewed_at`,
-    ).run(req.user.id, pathItem.slug, lesson.slug, Date.now());
+    if (!req.user.guest) {
+      db.prepare(
+        `INSERT INTO lesson_progress
+           (user_id, path_slug, lesson_slug, completed_at, viewed_at)
+         VALUES (?, ?, ?, NULL, ?)
+         ON CONFLICT(user_id, path_slug, lesson_slug)
+         DO UPDATE SET viewed_at = excluded.viewed_at`,
+      ).run(req.user.id, pathItem.slug, lesson.slug, Date.now());
+    }
 
     const progress = db
       .prepare(
@@ -153,7 +159,7 @@ module.exports = function learnRoutes({ db, content }) {
     });
   });
 
-  router.post("/paths/:slug/lessons/:lesson/progress", (req, res) => {
+  router.post("/paths/:slug/lessons/:lesson/progress", requireAccount, (req, res) => {
     const localizedContent = contentFor(req, content);
     const found = localizedContent.getLesson(req.params.slug, req.params.lesson);
     if (!found) throw new HttpError(404, "Lesson not found");
@@ -258,7 +264,7 @@ module.exports = function learnRoutes({ db, content }) {
     });
   });
 
-  router.post("/projects/:slug/progress", (req, res) => {
+  router.post("/projects/:slug/progress", requireAccount, (req, res) => {
     const localizedContent = contentFor(req, content);
     const project = localizedContent.getProject(req.params.slug);
     if (!project) throw new HttpError(404, "Project not found");
@@ -357,7 +363,7 @@ module.exports = function learnRoutes({ db, content }) {
     });
   });
 
-  router.post("/scenarios/:slug/progress", (req, res) => {
+  router.post("/scenarios/:slug/progress", requireAccount, (req, res) => {
     const localizedContent = contentFor(req, content);
     const scenario = localizedContent.getScenario(req.params.slug);
     if (!scenario) throw new HttpError(404, "Scenario not found");

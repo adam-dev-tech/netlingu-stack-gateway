@@ -55,11 +55,33 @@ npm ci
 npm start
 ```
 
-Open <http://localhost:3000/dev-login> and choose **Continue as Local Admin**.
+Open <http://localhost:3000/app> to start studying immediately. No account is needed:
+public lessons, decks, quizzes, labs, projects, scenarios, and the library load from the
+server, while personal progress is saved in the browser (see below).
+
+Open <http://localhost:3000/dev-login> and choose **Continue as Local Admin** when you need
+admin tools.
 
 Developer sign-in is enabled by default outside production and can be disabled with
 `DEV_LOGIN=false`. It always uses `admin@local.test`; `/dev-login` is unavailable in
 production. Never enable passwordless sign-in on a public deployment.
+
+## Open access and local progress
+
+The study lab is usable without signing in. Anonymous visitors get a guest identity
+(`id: 0`, `role: "user"`, `guest: true`) that can read public content only; progress
+writes are rejected server-side.
+
+In the browser, `public/js/local-api.js` stores guest progress in
+`localStorage` under `netlingu.progress.v1`: card schedules and review ratings, quiz
+attempts and scores, lab status and notes, study notes, lesson/project/scenario
+completion, and the dashboard summary. Quiz scoring happens locally against a
+content endpoint (`GET /api/quizzes/:id/study`) that is only used to build the local
+attempt.
+
+Signing in switches the same interface back to server-side progress. The two stores are
+intentionally separate: guest progress stays in that browser and is not merged into an
+account.
 
 ## Email and password sign-in
 

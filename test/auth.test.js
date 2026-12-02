@@ -89,7 +89,7 @@ after(() => {
   fs.rmSync(dataDir, { recursive: true, force: true });
 });
 
-test("auth pages render and protect the app", async () => {
+test("auth pages render and the study lab is open to guests", async () => {
   const loginPage = await request(app).get("/login").expect(200);
   assert.match(loginPage.text, /action="\/auth\/login"/);
   assert.match(loginPage.text, /Welcome back/);
@@ -111,11 +111,12 @@ test("auth pages render and protect the app", async () => {
   assert.match(registerPage.text, /Create your account/);
   assert.match(registerPage.text, /name="captcha_id" value="[^"]+"/);
 
-  const protectedPage = await request(app)
-    .get("/app")
-    .redirects(0)
-    .expect(302);
-  assert.equal(protectedPage.headers.location, "/login");
+  const shell = await request(app).get("/app").expect(200);
+  assert.match(shell.text, /Progress saved in this browser/);
+  assert.match(shell.text, /LOCAL PROGRESS · THIS BROWSER/);
+  const guest = await request(app).get("/api/me").expect(200);
+  assert.equal(guest.body.user.guest, true);
+  assert.equal(guest.body.user.id, 0);
 });
 
 test("passwordless developer sign-in remains unavailable in production", async () => {
@@ -280,7 +281,8 @@ test("login rejects a wrong verification code and consumes it", async () => {
     .prepare("SELECT count(*) AS n FROM captcha_challenges WHERE id = ?")
     .get(page.captchaId);
   assert.equal(remaining.n, 0);
-  await client.get("/api/me").expect(401);
+  const guest = await client.get("/api/me").expect(200);
+  assert.equal(guest.body.user.guest, true);
 });
 
 test("an expired verification code is rejected", async () => {
@@ -334,7 +336,8 @@ test("a consumed verification code cannot be reused", async () => {
     })
     .expect(200);
   assert.match(reused.text, /verification image/i);
-  await client.get("/api/me").expect(401);
+  const guest = await client.get("/api/me").expect(200);
+  assert.equal(guest.body.user.guest, true);
 });
 
 test("verification images are served as PNG and refresh rotates the challenge", async () => {

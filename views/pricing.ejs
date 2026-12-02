@@ -10,10 +10,11 @@
     <script src="/js/i18n.js?v=<%= assetVersion %>" defer></script>
     <link rel="stylesheet" href="/styles.css?v=<%= assetVersion %>">
     <link rel="stylesheet" href="/theme-apple.css?v=<%= assetVersion %>">
+    <link rel="stylesheet" href="/landing.css?v=<%= assetVersion %>">
     <link rel="icon" href="/favicon.png?v=<%= assetVersion %>" type="image/png" sizes="64x64">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=<%= assetVersion %>">
   </head>
-  <body class="landing-body">
+  <body class="landing-body nl-landing">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="landing-header">
       <a class="brand" href="/" aria-label="Netlingu home" title="Netlingu">
@@ -30,7 +31,7 @@
         <%- include("partials/appearance-control") %>
         <a class="landing-nav-link" href="/pricing" aria-current="page">Pricing</a>
         <a class="landing-nav-link" href="/login">Sign in</a>
-        <a class="landing-nav-cta" href="/register">Create account</a>
+        <a class="landing-nav-cta" href="/app">Open study lab</a>
       </nav>
     </header>
 
@@ -61,7 +62,7 @@
             <li>Cisco IOS and MikroTik RouterOS lab tracking</li>
             <li>Networking tools, topology sandbox, notes, and library search</li>
           </ul>
-          <a class="btn btn-primary" href="/register">Create free account</a>
+          <a class="btn btn-primary" href="/app">Start studying free</a>
         </article>
 
         <article class="price-card is-featured">
@@ -132,12 +133,6 @@
         decoding="async"
       >
       <span class="muted small">Built for deliberate practice. Original starter content included.</span>
-      <nav class="footer-links" aria-label="Legal and pricing">
-        <a href="/pricing" aria-current="page">Pricing</a>
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/refunds">Refunds</a>
-      </nav>
     </footer>
   </body>
 </html>

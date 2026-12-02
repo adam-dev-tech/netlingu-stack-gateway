@@ -14,6 +14,7 @@ import {
   visualStudyLink,
   updateLearningMeter,
 } from "../learning-journey.js";
+import { walkScene } from "../walkthrough.js";
 
 function examCard(quiz) {
   const average =
@@ -81,11 +82,30 @@ function resultsView(result) {
   const passed = percent >= 70;
 
   return html`
-    <section class="panel exam-results">
+    <section class="nl-walk exam-results" aria-labelledby="exam-result-title">
+      <div class="nl-walk-head">
+        <p class="nl-walk-kicker">Exam complete</p>
+        <span class="badge ${passed ? "badge-ok" : "badge-warn"}">${passed ? "Pass" : "Below pass"}</span>
+      </div>
+
+      <div class="nl-walk-hud" aria-hidden="true">
+        <div class="nl-walk-chip">
+          <span>Score</span>
+          <strong>${percent}%</strong>
+        </div>
+        <div class="nl-walk-chip">
+          <span>Correct</span>
+          <strong>${score} / ${total}</strong>
+        </div>
+        <div class="nl-walk-chip">
+          <span>Time limit</span>
+          <strong>${attempt.timedMinutes ? `${attempt.timedMinutes} min` : "Untimed"}</strong>
+        </div>
+      </div>
+
       <div class="result-score">
         <span class="mono muted small">FINAL SCORE</span>
-        <strong>${percent}%</strong>
-        <span class="badge ${passed ? "badge-ok" : "badge-warn"}">${passed ? "Pass" : "Below pass"}</span>
+        <strong id="exam-result-title">${percent}%</strong>
       </div>
       <div class="result-meta">
         <span>${score} / ${total} correct</span>
@@ -114,47 +134,57 @@ function resultsView(result) {
       </div>
     </section>
 
-    <section class="stack mt-24">
-      ${result.questions.map(
-        (question, index) => html`
-          <article class="quiz-question exam-review ${question.correct ? "is-correct" : "is-wrong"}">
-            <div class="row-between">
-              <span class="mono muted small">QUESTION ${String(index + 1).padStart(2, "0")}</span>
-              <span class="badge ${question.correct ? "badge-ok" : "badge-warn"}">
-                ${question.correct ? "Correct" : "Review"}
-              </span>
-            </div>
-            <h3>${question.prompt}</h3>
-            <div class="choice-list">
-              ${question.choices.map(
-                (choice, choiceIndex) => html`
-                  <div
-                    class="choice ${choiceIndex === question.correctIndex
-                      ? "is-correct"
-                      : choiceIndex === question.selectedIndex
-                        ? "is-wrong"
-                        : ""}"
-                  >
-                    <span class="mono small choice-letter">${String.fromCharCode(65 + choiceIndex)}</span>
-                    <span>${choice}</span>
-                  </div>
-                `,
-              )}
-            </div>
-            ${question.selectedIndex == null
-              ? html`<p class="small muted mb-0">Not answered.</p>`
-              : question.correct
-                ? html`<p class="small text-green mb-0">Correct.</p>`
-                : html`<p class="small text-red mb-0">
-                    Your answer: ${String.fromCharCode(65 + question.selectedIndex)}
-                  </p>`}
-            ${question.explanation
-              ? html`<p class="small muted answer-note mb-0">${question.explanation}</p>`
-              : ""}
-            ${visualStudyLink(`${question.prompt} ${question.explanation || ""}`)}
-          </article>
-        `,
-      )}
+    <section class="mt-24 nl-walk-reviews" aria-labelledby="exam-review-title">
+      <div class="section-head">
+        <h2 id="exam-review-title">Review the questions</h2>
+        <p class="small muted mb-0">
+          Every question keeps the correct answer, your response, and the explanation.
+        </p>
+      </div>
+      <div class="stack">
+        ${result.questions.map(
+          (question, index) => html`
+            <article class="quiz-question exam-review nl-walk-review ${question.correct ? "is-correct" : "is-wrong"}">
+              <div class="row-between">
+                <span class="nl-walk-count">
+                  REVIEW ${String(index + 1).padStart(2, "0")} OF ${String(total).padStart(2, "0")}
+                </span>
+                <span class="badge ${question.correct ? "badge-ok" : "badge-warn"}">
+                  ${question.correct ? "Correct" : "Review"}
+                </span>
+              </div>
+              <h3>${question.prompt}</h3>
+              <div class="choice-list">
+                ${question.choices.map(
+                  (choice, choiceIndex) => html`
+                    <div
+                      class="choice ${choiceIndex === question.correctIndex
+                        ? "is-correct"
+                        : choiceIndex === question.selectedIndex
+                          ? "is-wrong"
+                          : ""}"
+                    >
+                      <span class="mono small choice-letter">${String.fromCharCode(65 + choiceIndex)}</span>
+                      <span>${choice}</span>
+                    </div>
+                  `,
+                )}
+              </div>
+              ${question.selectedIndex == null
+                ? html`<p class="small muted mb-0">Not answered.</p>`
+                : question.correct
+                  ? html`<p class="small text-green mb-0">Correct.</p>`
+                  : html`<p class="small text-red mb-0">
+                      Your answer: ${String.fromCharCode(65 + question.selectedIndex)}
+                    </p>`}
+              ${question.explanation
+                ? html`<p class="small muted answer-note mb-0">${question.explanation}</p>`
+                : ""}
+              ${visualStudyLink(`${question.prompt} ${question.explanation || ""}`)}
+            </article>
+          `,
+        )}
+      </div>
     </section>
   `;
 }
@@ -219,33 +249,39 @@ export async function detail(container, ctx, examId) {
       "Answer each question at your pace. Your explanations appear after you submit.",
     )}
 
-    <section class="panel mt-24" id="exam-stage">
-      <div class="exam-brief">
-        <div>
-          <span class="mono muted small">${data.quiz.question_count} QUESTIONS · ${data.quiz.timed_minutes} MINUTES</span>
+    <section class="nl-walk exam-brief-panel mt-24" id="exam-stage">
+      <div class="nl-walk-head">
+        <p class="nl-walk-kicker">Timed exam brief</p>
+        <span class="badge badge-warn">${data.quiz.timed_minutes} minute limit</span>
+      </div>
+      <div class="nl-exam-brief">
+        <div class="nl-exam-brief-copy">
           <h2>${data.quiz.title}</h2>
           <p class="muted">
             The timer starts when you begin. Answers submit automatically when
             time runs out, and explanations unlock only after submission.
           </p>
+          <div class="nl-walk-hud" aria-hidden="true">
+            <div class="nl-walk-chip">
+              <span>Questions</span>
+              <strong>${data.quiz.question_count}</strong>
+            </div>
+            <div class="nl-walk-chip">
+              <span>Minutes</span>
+              <strong>${data.quiz.timed_minutes}</strong>
+            </div>
+            <div class="nl-walk-chip">
+              <span>Pass mark</span>
+              <strong>70%</strong>
+            </div>
+          </div>
+          <button class="nl-walk-btn nl-walk-btn-primary" type="button" id="start-exam">
+            Start timed exam
+          </button>
         </div>
-        <div class="exam-stat-grid">
-          <div class="exam-stat">
-            <strong>${data.quiz.question_count}</strong>
-            <span>questions</span>
-          </div>
-          <div class="exam-stat">
-            <strong>${data.quiz.timed_minutes}</strong>
-            <span>minutes</span>
-          </div>
-          <div class="exam-stat">
-            <strong>70%</strong>
-            <span>pass mark</span>
-          </div>
+        <div class="nl-exam-brief-scene">
+          ${walkScene(3, { label: "Three-stage exam flow: start, answer, review" })}
         </div>
-      </div>
-      <div class="row mt-16">
-        <button class="btn btn-primary" type="button" id="start-exam">Start timed exam</button>
       </div>
     </section>
 
@@ -297,24 +333,48 @@ export async function detail(container, ctx, examId) {
     let current = 0;
 
     attemptView.innerHTML = html`
-      <div class="exam-runner" id="exam-runner">
-        <div class="exam-runner-bar">
-          <div>
-            <span class="mono muted small">${payload.quiz.title}</span>
-            <strong id="exam-clock" class="exam-clock" aria-live="polite">${formatClock(remaining)}</strong>
+      <div class="nl-walk exam-runner" id="exam-runner">
+        <div class="nl-walk-head nl-exam-runner-head">
+          <div class="nl-exam-runner-title">
+            <p class="nl-walk-kicker">Question run</p>
+            <strong>${payload.quiz.title}</strong>
           </div>
-          <div class="exam-runner-actions">
-            <span class="small muted" id="exam-progress-label">0 of ${payload.questions.length} answered</span>
-            <button class="btn btn-small btn-primary" type="button" id="submit-exam">Submit exam</button>
+          <div class="nl-exam-runner-tools">
+            <span class="exam-clock" id="exam-clock" role="timer" aria-label="Time remaining">
+              ${formatClock(remaining)}
+            </span>
+            <span class="badge" id="exam-progress-label">0 of ${payload.questions.length} answered</span>
+            <button class="nl-walk-btn nl-walk-btn-primary nl-walk-btn-small" type="button" id="submit-exam">
+              Submit exam
+            </button>
           </div>
         </div>
 
-        ${learningMeter("exam-answers", "Questions answered", 0, payload.questions.length)}
+        <div class="nl-exam-runner-body">
+          <div class="nl-walk-hud" aria-hidden="true">
+            <div class="nl-walk-chip">
+              <span>Question</span>
+              <strong id="exam-hud-question">01 / ${String(payload.questions.length).padStart(2, "0")}</strong>
+            </div>
+            <div class="nl-walk-chip">
+              <span>Answered</span>
+              <strong id="exam-hud-answered">0 / ${payload.questions.length}</strong>
+            </div>
+            <div class="nl-walk-chip">
+              <span>Time left</span>
+              <strong id="exam-hud-time">${formatClock(remaining)}</strong>
+            </div>
+          </div>
+          ${learningMeter("exam-answers", "Questions answered", 0, payload.questions.length)}
+        </div>
 
         <div class="exam-layout">
-          <div class="exam-page" id="exam-page"></div>
-          <aside class="exam-nav" aria-label="Question navigation">
-            <p class="mono muted small">QUESTIONS</p>
+          <div class="nl-walk-caption exam-page" id="exam-page" aria-live="polite"></div>
+          <aside class="nl-walk-timeline exam-nav" aria-label="Question navigation">
+            <div class="nl-walk-timeline-head">
+              <span>Questions</span>
+              <strong id="exam-nav-count">01 / ${String(payload.questions.length).padStart(2, "0")}</strong>
+            </div>
             <div class="exam-nav-grid" id="exam-nav-grid">
               ${payload.questions.map(
                 (question, index) => html`
@@ -336,41 +396,47 @@ export async function detail(container, ctx, examId) {
     const clock = attemptView.querySelector("#exam-clock");
     const progressLabel = attemptView.querySelector("#exam-progress-label");
     const navGrid = attemptView.querySelector("#exam-nav-grid");
+    const hudQuestion = attemptView.querySelector("#exam-hud-question");
+    const hudAnswered = attemptView.querySelector("#exam-hud-answered");
+    const hudTime = attemptView.querySelector("#exam-hud-time");
+    const navCount = attemptView.querySelector("#exam-nav-count");
 
     function renderQuestion() {
       const question = payload.questions[current];
       page.innerHTML = html`
-        <div class="row-between">
-          <span class="mono muted small">
-            QUESTION ${String(current + 1).padStart(2, "0")} OF ${payload.questions.length}
-          </span>
-          <span class="tag">${payload.quiz.timedMinutes} minute exam</span>
-        </div>
-        <h2 class="exam-prompt">${question.prompt}</h2>
-        <div class="choice-list">
-          ${question.choices.map(
-            (choice, choiceIndex) => html`
-              <label class="choice ${answers.get(question.id) === choiceIndex ? "is-selected" : ""}">
-                <input
-                  type="radio"
-                  name="exam-q-${question.id}"
-                  value="${choiceIndex}"
-                  ${answers.get(question.id) === choiceIndex ? "checked" : ""}
-                >
-                <span class="mono small choice-letter">${String.fromCharCode(65 + choiceIndex)}</span>
-                <span>${choice}</span>
-              </label>
-            `,
-          )}
-        </div>
-        <div class="row-between mt-24">
-          <button class="btn btn-ghost" type="button" id="prev-question" ${current === 0 ? "disabled" : ""}>
-            Previous
-          </button>
-          <button class="btn btn-primary" type="button" id="next-question">
-            ${current === payload.questions.length - 1 ? "Review answers" : "Next question"}
-          </button>
-        </div>
+        <article class="nl-walk-panel is-swap">
+          <div class="row-between">
+            <span class="nl-walk-count" id="exam-question-count">
+              QUESTION ${String(current + 1).padStart(2, "0")} OF ${String(payload.questions.length).padStart(2, "0")}
+            </span>
+            <span class="tag">${payload.quiz.timedMinutes} minute exam</span>
+          </div>
+          <h2 class="exam-prompt">${question.prompt}</h2>
+          <div class="choice-list" role="radiogroup" aria-labelledby="exam-question-count">
+            ${question.choices.map(
+              (choice, choiceIndex) => html`
+                <label class="choice ${answers.get(question.id) === choiceIndex ? "is-selected" : ""}">
+                  <input
+                    type="radio"
+                    name="exam-q-${question.id}"
+                    value="${choiceIndex}"
+                    ${answers.get(question.id) === choiceIndex ? "checked" : ""}
+                  >
+                  <span class="mono small choice-letter">${String.fromCharCode(65 + choiceIndex)}</span>
+                  <span>${choice}</span>
+                </label>
+              `,
+            )}
+          </div>
+          <div class="row-between mt-24">
+            <button class="nl-walk-btn" type="button" id="prev-question" ${current === 0 ? "disabled" : ""}>
+              Previous
+            </button>
+            <button class="nl-walk-btn nl-walk-btn-primary" type="button" id="next-question">
+              ${current === payload.questions.length - 1 ? "Review answers" : "Next question"}
+            </button>
+          </div>
+        </article>
       `;
 
       page.querySelectorAll('input[type="radio"]').forEach((input) => {
@@ -401,18 +467,23 @@ export async function detail(container, ctx, examId) {
 
     function updateProgress() {
       const count = answers.size;
-      progressLabel.textContent = `${count} of ${payload.questions.length} answered`;
-      updateLearningMeter(
-        attemptView,
-        "exam-answers",
-        count,
-        payload.questions.length,
-      );
+      const total = payload.questions.length;
+      progressLabel.textContent = `${count} of ${total} answered`;
+      if (hudAnswered) hudAnswered.textContent = `${count} / ${total}`;
+      if (hudQuestion) {
+        hudQuestion.textContent = `${String(current + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+      }
+      if (navCount) {
+        navCount.textContent = `${String(current + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+      }
+      updateLearningMeter(attemptView, "exam-answers", count, total);
       navGrid.querySelectorAll("[data-jump]").forEach((dot) => {
         const index = Number(dot.dataset.jump);
         const question = payload.questions[index];
         dot.classList.toggle("is-answered", answers.has(question.id));
         dot.classList.toggle("is-current", index === current);
+        if (index === current) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
       });
     }
 
@@ -473,6 +544,7 @@ export async function detail(container, ctx, examId) {
           Math.round((payload.deadlineAt - Date.now()) / 1000),
         );
         clock.textContent = formatClock(remaining);
+        if (hudTime) hudTime.textContent = formatClock(remaining);
         clock.classList.toggle("is-urgent", remaining <= 60);
         if (remaining <= 0) {
           window.clearInterval(cleanupTimer);

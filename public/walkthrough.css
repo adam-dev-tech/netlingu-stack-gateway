@@ -1,0 +1,1144 @@
+/* ==========================================================================
+   Netlingu walkthrough: the landing-page step language applied to study views.
+   Loaded after styles.css, theme-apple.css, and netlingu-catalog.css.
+   ========================================================================== */
+
+.nl-walk,
+.lesson-explainer,
+.nl-walk-reviews {
+  --walk-paper: #f7efe4;
+  --walk-paper-2: #f3eadd;
+  --walk-panel: #fbf6ef;
+  --walk-line: #ddd3c5;
+  --walk-line-strong: #bfb3a3;
+  --walk-ink: #1d1b18;
+  --walk-ink-2: #34302b;
+  --walk-muted: #5f584f;
+  --walk-green: #b2d491;
+  --walk-green-strong: #5f9a4e;
+  --walk-green-tile: #e8efd9;
+  --walk-on-green: #1d1b18;
+  --walk-rust: #a94a20;
+  --walk-rust-soft: #f6cfc7;
+  --walk-mint: #dff0de;
+  --walk-violet: #e7ddf5;
+  --walk-orange: #fcdcbd;
+  --walk-sand: #f6e6c9;
+  --walk-face: #e9dfd1;
+  --walk-face-right: #ded2c2;
+  --walk-mono: var(--catalog-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace);
+  --walk-shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 1px 0 rgba(80, 60, 35, 0.07),
+    0 20px 36px -30px rgba(80, 60, 35, 0.5);
+  --walk-shadow-btn: 0 1.5px 0 var(--walk-ink);
+}
+
+html[data-theme="dark"] .nl-walk,
+html[data-theme="dark"] .lesson-explainer,
+html[data-theme="dark"] .nl-walk-reviews {
+  --walk-paper: #1d1a16;
+  --walk-paper-2: #211e1a;
+  --walk-panel: #26231e;
+  --walk-line: #3a352d;
+  --walk-line-strong: #574f44;
+  --walk-ink: #efe6d6;
+  --walk-ink-2: #ddd3c2;
+  --walk-muted: #b3a695;
+  --walk-green: #8fbf72;
+  --walk-green-strong: #9ecf80;
+  --walk-green-tile: #4f5c38;
+  --walk-on-green: #16200f;
+  --walk-rust: #e9a07a;
+  --walk-rust-soft: #5f3a33;
+  --walk-mint: #3c5c3a;
+  --walk-violet: #4f3e5c;
+  --walk-orange: #5a4531;
+  --walk-sand: #5d4d32;
+  --walk-face: #2d2822;
+  --walk-face-right: #1f1c18;
+  --walk-shadow-card:
+    inset 0 1px 0 rgba(255, 240, 220, 0.05),
+    0 1px 0 rgba(0, 0, 0, 0.35),
+    0 20px 36px -28px rgba(0, 0, 0, 0.8);
+  --walk-shadow-btn: 0 1.5px 0 #0b0907;
+}
+
+/* ---------- Stage shell ---------- */
+
+.nl-walk {
+  min-width: 0;
+  padding: 14px;
+  border: 1.5px solid var(--walk-ink);
+  border-radius: 14px;
+  background: var(--walk-panel);
+  color: var(--walk-ink);
+  font-family: var(--walk-mono);
+  box-shadow: var(--walk-shadow-card);
+  overflow: hidden;
+}
+
+.nl-walk *,
+.nl-walk *::before,
+.nl-walk *::after {
+  box-sizing: border-box;
+}
+
+.nl-walk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  flex-wrap: wrap;
+}
+
+.nl-walk-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--walk-muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.nl-walk-kicker::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--walk-green-strong);
+}
+
+.nl-walk-tools {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nl-walk-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1.3px solid var(--walk-ink);
+  border-radius: 7px;
+  background: var(--walk-paper);
+  color: var(--walk-ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--walk-shadow-btn);
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.nl-walk-mini:hover {
+  background: var(--walk-panel);
+  transform: translate(-1px, -1px);
+  box-shadow: 1.5px 2.5px 0 var(--walk-ink);
+}
+
+.nl-walk-mini:active {
+  transform: translate(1px, 1.5px);
+  box-shadow: none;
+}
+
+.nl-walk-mini:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+  transform: none;
+  box-shadow: 0 1.5px 0 var(--walk-line-strong);
+}
+
+/* ---------- HUD ---------- */
+
+.nl-walk-hud {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 10px 0;
+}
+
+.nl-walk-chip {
+  position: relative;
+  min-width: 0;
+  padding: 5px 10px 6px 12px;
+  border: 1px solid var(--walk-line-strong);
+  border-radius: 8px;
+  background: var(--walk-paper);
+}
+
+.nl-walk-chip::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--walk-green-strong);
+}
+
+.nl-walk-chip:nth-child(2)::before {
+  background: var(--walk-ink-2);
+}
+
+.nl-walk-chip:nth-child(3)::before {
+  background: var(--walk-rust);
+}
+
+.nl-walk-chip > span {
+  display: block;
+  color: var(--walk-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.nl-walk-chip > strong {
+  display: block;
+  overflow: hidden;
+  color: var(--walk-ink);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Isometric scene ---------- */
+
+.nl-walk-scene-wrap {
+  overflow: hidden;
+  border: 1px solid var(--walk-line);
+  border-radius: 11px;
+  background: var(--walk-paper);
+}
+
+.nl-walk-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--walk-line-strong);
+}
+
+.nl-walk-grid {
+  opacity: 0.65;
+}
+
+.nl-walk-node {
+  transition: translate 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.nl-walk-node.is-current {
+  translate: 0 -9px;
+}
+
+.nl-walk-node.is-done {
+  opacity: 0.92;
+}
+
+.nl-walk-node-shadow {
+  fill: rgba(80, 60, 35, 0.18);
+}
+
+html[data-theme="dark"] .nl-walk-node-shadow {
+  fill: rgba(0, 0, 0, 0.45);
+}
+
+.nl-walk-node-face {
+  fill: var(--walk-face);
+  stroke: var(--walk-ink);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.nl-walk-node-face-right {
+  fill: var(--walk-face-right);
+}
+
+.nl-walk-node-top {
+  fill: var(--walk-green-tile);
+  stroke: var(--walk-ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  transition: filter 220ms ease;
+}
+
+.nl-walk-node.tone-mint .nl-walk-node-top {
+  fill: var(--walk-mint);
+}
+
+.nl-walk-node.tone-green .nl-walk-node-top {
+  fill: var(--walk-green-tile);
+}
+
+.nl-walk-node.tone-violet .nl-walk-node-top {
+  fill: var(--walk-violet);
+}
+
+.nl-walk-node.tone-orange .nl-walk-node-top {
+  fill: var(--walk-orange);
+}
+
+.nl-walk-node.tone-sand .nl-walk-node-top {
+  fill: var(--walk-sand);
+}
+
+.nl-walk-node.is-current .nl-walk-node-top {
+  filter: drop-shadow(0 4px 4px rgba(80, 60, 35, 0.28));
+}
+
+html[data-theme="dark"] .nl-walk-node.is-current .nl-walk-node-top {
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.55));
+}
+
+.nl-walk-node-number {
+  fill: var(--walk-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.nl-walk-node-ping {
+  fill: none;
+  stroke: var(--walk-green-strong);
+  stroke-width: 1.6;
+  opacity: 0;
+}
+
+.nl-walk-node.is-current .nl-walk-node-ping {
+  animation: nl-walk-ping 1900ms ease-out infinite;
+}
+
+.nl-walk-path-base {
+  fill: none;
+  stroke: var(--walk-line-strong);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 5;
+  stroke-linecap: round;
+}
+
+.nl-walk-path-fill {
+  fill: none;
+  stroke: var(--walk-green-strong);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1 9999;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 700ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nl-walk-packet {
+  transition: transform 720ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nl-walk-packet-halo {
+  fill: var(--walk-green-strong);
+  opacity: 0.18;
+}
+
+.nl-walk-packet-core {
+  fill: var(--walk-green-strong);
+  stroke: var(--walk-ink);
+  stroke-width: 1.2;
+}
+
+/* ---------- Live caption ---------- */
+
+.nl-walk-caption {
+  min-height: 126px;
+  padding: 14px 4px 2px;
+}
+
+.nl-walk-count {
+  margin: 0 0 6px;
+  color: var(--walk-muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.nl-walk-title {
+  margin: 0 0 6px;
+  color: var(--walk-ink);
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.nl-walk-detail {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--walk-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.nl-walk-panel.is-swap {
+  animation: nl-walk-swap 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.nl-walk-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.nl-walk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1.3px solid var(--walk-ink);
+  border-radius: 7px;
+  background: var(--walk-paper);
+  color: var(--walk-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--walk-shadow-btn);
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.nl-walk-btn:hover {
+  background: var(--walk-panel);
+  transform: translate(-1px, -1px);
+  box-shadow: 1.5px 2.5px 0 var(--walk-ink);
+}
+
+.nl-walk-btn:active {
+  transform: translate(1px, 1.5px);
+  box-shadow: none;
+}
+
+.nl-walk-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: 0 1.5px 0 var(--walk-line-strong);
+}
+
+.nl-walk-btn-primary {
+  background: var(--walk-green);
+  color: var(--walk-on-green);
+}
+
+.nl-walk-btn-primary:hover {
+  background: var(--walk-green-strong);
+  color: var(--walk-on-green);
+}
+
+.nl-walk-btn-small {
+  min-height: 34px;
+  padding: 0 11px;
+  font-size: 11px;
+}
+
+/* ---------- Timeline ---------- */
+
+.nl-walk-timeline {
+  margin-top: 12px;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--walk-line);
+  border-radius: 11px;
+  background: var(--walk-paper);
+}
+
+.nl-walk-timeline-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--walk-muted);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.nl-walk-timeline-head strong {
+  color: var(--walk-ink);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.nl-walk-timeline ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--walk-count, 4), minmax(0, 1fr));
+  gap: 0;
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nl-walk[data-walk-total="1"] .nl-walk-timeline ol {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.nl-walk[data-walk-total="2"] .nl-walk-timeline ol {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.nl-walk[data-walk-total="3"] .nl-walk-timeline ol {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.nl-walk[data-walk-total="4"] .nl-walk-timeline ol {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.nl-walk[data-walk-total="5"] .nl-walk-timeline ol {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.nl-walk[data-walk-total="6"] .nl-walk-timeline ol {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.nl-walk-timeline ol::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 8.33%;
+  right: 8.33%;
+  height: 1.3px;
+  background: var(--walk-line-strong);
+}
+
+.nl-walk[data-walk-total="1"] .nl-walk-timeline ol::before {
+  display: none;
+}
+
+.nl-walk[data-walk-total="2"] .nl-walk-timeline ol::before {
+  left: 25%;
+  right: 25%;
+}
+
+.nl-walk[data-walk-total="3"] .nl-walk-timeline ol::before {
+  left: 16.667%;
+  right: 16.667%;
+}
+
+.nl-walk[data-walk-total="4"] .nl-walk-timeline ol::before {
+  left: 12.5%;
+  right: 12.5%;
+}
+
+.nl-walk[data-walk-total="5"] .nl-walk-timeline ol::before {
+  left: 10%;
+  right: 10%;
+}
+
+.nl-walk[data-walk-total="6"] .nl-walk-timeline ol::before {
+  left: 8.333%;
+  right: 8.333%;
+}
+
+.nl-walk-timeline li {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.nl-walk-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 1px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--walk-muted);
+  font-family: inherit;
+  font-size: 10px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.nl-walk-step-dot {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1.3px solid var(--walk-line-strong);
+  border-radius: 50%;
+  background: var(--walk-panel);
+  color: var(--walk-ink-2);
+  font-size: 11px;
+  font-weight: 700;
+  transition: background-color 200ms ease, transform 200ms ease, border-color 200ms ease;
+}
+
+.nl-walk-step.is-complete .nl-walk-step-dot {
+  border-color: var(--walk-green-strong);
+  background: var(--walk-green-tile);
+}
+
+.nl-walk-step.is-current .nl-walk-step-dot {
+  border: 1.5px solid var(--walk-ink);
+  background: var(--walk-green);
+  color: var(--walk-on-green);
+  box-shadow: 1px 1.5px 0 var(--walk-ink);
+  transform: scale(1.06);
+}
+
+.nl-walk-step-label {
+  overflow-wrap: anywhere;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.nl-walk-step.is-current .nl-walk-step-label {
+  color: var(--walk-ink);
+  font-weight: 700;
+}
+
+.nl-walk-step:hover .nl-walk-step-dot {
+  background: var(--walk-paper-2);
+  transform: translateY(-1px);
+}
+
+.nl-walk-step:active .nl-walk-step-dot {
+  transform: translateY(1px);
+}
+
+/* ---------- Lesson explainer shell ---------- */
+
+.app-body .lesson-explainer {
+  margin: 24px 0;
+  overflow: hidden;
+  border: 1.3px solid var(--walk-line-strong);
+  border-radius: 12px;
+  background: var(--walk-panel);
+  box-shadow: var(--walk-shadow-card);
+}
+
+.app-body .lesson-explainer-toggle {
+  color: var(--walk-ink);
+  background: var(--walk-panel);
+}
+
+.app-body .lesson-explainer-toggle::after {
+  color: var(--walk-ink);
+}
+
+.app-body .lesson-explainer-parts {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--walk-muted);
+  font-family: var(--walk-mono);
+}
+
+.app-body .lesson-explainer-parts strong {
+  color: var(--walk-ink);
+  font-size: 0.8rem;
+}
+
+.app-body .lesson-explainer-body {
+  padding: 14px 16px 18px;
+  border-top: 1px solid var(--walk-line);
+  background: var(--walk-paper-2);
+}
+
+.app-body .lesson-explainer .nl-walk {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+/* ---------- Exam brief ---------- */
+
+.app-body .nl-walk.exam-brief-panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.app-body .nl-walk.exam-brief-panel > .nl-walk-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--walk-line);
+}
+
+.nl-exam-brief {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.95fr);
+  gap: 26px;
+  align-items: center;
+  padding: 18px 16px 20px;
+}
+
+.nl-exam-brief-copy h2 {
+  margin: 6px 0 8px;
+  color: var(--walk-ink);
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.nl-exam-brief-copy > p {
+  max-width: 54ch;
+  margin: 0;
+  color: var(--walk-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.nl-exam-brief-copy .nl-walk-hud {
+  margin: 14px 0;
+}
+
+.nl-exam-brief-copy .nl-walk-btn {
+  margin-top: 4px;
+}
+
+.nl-exam-brief-scene {
+  width: 100%;
+  max-width: 440px;
+  align-self: center;
+  justify-self: center;
+}
+
+/* ---------- Exam runner ---------- */
+
+.app-body .nl-walk.exam-runner {
+  padding: 0;
+  overflow: hidden;
+}
+
+.nl-exam-runner-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--walk-line);
+}
+
+.nl-exam-runner-title {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nl-exam-runner-title .nl-walk-kicker {
+  margin: 0;
+}
+
+.nl-exam-runner-title > strong {
+  overflow: hidden;
+  color: var(--walk-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nl-exam-runner-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.exam-clock {
+  color: var(--walk-ink);
+  font-family: var(--walk-mono);
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.exam-clock.is-urgent {
+  color: var(--walk-rust);
+}
+
+.nl-exam-runner-body {
+  padding: 10px 16px 4px;
+}
+
+.nl-exam-runner-body .nl-walk-hud {
+  margin: 4px 0 8px;
+}
+
+.nl-exam-runner-body .learning-meter {
+  margin: 0 0 12px;
+}
+
+.nl-exam-runner-body .learning-meter-label {
+  color: var(--walk-muted);
+  font-size: 0.78rem;
+}
+
+.nl-exam-runner-body .learning-meter-track {
+  background: var(--walk-line);
+}
+
+.nl-exam-runner-body .learning-meter-fill {
+  background: var(--walk-green-strong);
+}
+
+.nl-walk-caption.exam-page {
+  min-height: 300px;
+  padding: 20px 22px 18px;
+  border-top: 1px solid var(--walk-line);
+}
+
+.exam-page.is-enter .nl-walk-panel,
+.nl-walk-reviews .exam-review {
+  animation: nl-walk-swap 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.exam-prompt {
+  margin: 8px 0 18px;
+  color: var(--walk-ink);
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.app-body .nl-walk-timeline.exam-nav {
+  margin: 0;
+  padding: 18px 16px;
+  border: 0;
+  border-left: 1px solid var(--walk-line);
+  border-radius: 0;
+  background: var(--walk-paper);
+}
+
+.app-body .exam-nav .nl-walk-timeline-head {
+  margin-bottom: 8px;
+}
+
+.app-body .nl-walk .exam-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.app-body .nl-walk .exam-nav-dot {
+  aspect-ratio: 1;
+  min-height: 0;
+  border: 1.2px solid var(--walk-line-strong);
+  border-radius: 8px;
+  background: var(--walk-panel);
+  color: var(--walk-ink-2);
+  font-family: var(--walk-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 1.5px 0 var(--walk-line-strong);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.app-body .nl-walk .exam-nav-dot:hover {
+  border-color: var(--walk-ink-2);
+  background: var(--walk-paper-2);
+  transform: translateY(-1px);
+}
+
+.app-body .nl-walk .exam-nav-dot.is-answered {
+  border-color: var(--walk-green-strong);
+  background: var(--walk-green-tile);
+  color: var(--walk-ink);
+}
+
+.app-body .nl-walk .exam-nav-dot.is-current {
+  border-color: var(--walk-ink);
+  background: var(--walk-green);
+  color: var(--walk-on-green);
+  outline: 2px solid var(--walk-ink);
+  outline-offset: 1px;
+  box-shadow: 0 1.5px 0 var(--walk-ink);
+}
+
+/* ---------- Choices and controls inside a stage ---------- */
+
+.app-body .nl-walk .choice,
+.app-body .nl-walk-reviews .choice {
+  border: 1px solid var(--walk-line);
+  border-radius: 8px;
+  background: var(--walk-paper);
+  color: var(--walk-ink-2);
+}
+
+.app-body .nl-walk .choice:hover,
+.app-body .nl-walk-reviews .choice:hover {
+  border-color: var(--walk-line-strong);
+  background: var(--walk-panel);
+  color: var(--walk-ink);
+}
+
+.app-body .nl-walk .choice.is-selected,
+.app-body .nl-walk-reviews .choice.is-selected {
+  border-color: var(--walk-green-strong);
+  background: var(--walk-green-tile);
+  color: var(--walk-ink);
+  box-shadow: inset 3px 0 0 var(--walk-green-strong);
+}
+
+.app-body .nl-walk .choice.is-correct,
+.app-body .nl-walk-reviews .choice.is-correct {
+  border-color: var(--walk-green-strong);
+  background: var(--walk-green-tile);
+  color: var(--walk-ink);
+}
+
+.app-body .nl-walk .choice.is-wrong,
+.app-body .nl-walk-reviews .choice.is-wrong {
+  border-color: var(--walk-rust);
+  background: var(--walk-rust-soft);
+  color: var(--walk-ink);
+}
+
+.app-body .nl-walk .choice input,
+.app-body .nl-walk-reviews .choice input {
+  accent-color: var(--walk-green-strong);
+}
+
+.app-body .nl-walk .btn,
+.app-body .nl-walk-reviews .btn {
+  border-radius: 8px;
+  font-family: var(--walk-mono);
+}
+
+.app-body .nl-walk .btn-primary,
+.app-body .nl-walk-reviews .btn-primary {
+  border-color: var(--walk-ink);
+  background: var(--walk-green);
+  color: var(--walk-on-green);
+  box-shadow: 0 1.5px 0 var(--walk-ink);
+}
+
+.app-body .nl-walk .btn-primary:hover,
+.app-body .nl-walk-reviews .btn-primary:hover {
+  background: var(--walk-green-strong);
+  color: var(--walk-on-green);
+}
+
+/* ---------- Results ---------- */
+
+.app-body .nl-walk.exam-results {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+
+.app-body .nl-walk.exam-results > .nl-walk-hud {
+  margin: 0;
+}
+
+.app-body .nl-walk.exam-results .result-score strong {
+  color: var(--walk-ink);
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+}
+
+.app-body .nl-walk.exam-results .study-next-step {
+  color: var(--walk-muted);
+}
+
+.app-body .nl-walk-reviews .exam-review {
+  border: 1.3px solid var(--walk-line-strong);
+  border-radius: 10px;
+  background: var(--walk-panel);
+  color: var(--walk-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 1px 0 rgba(80, 60, 35, 0.08);
+}
+
+.app-body .nl-walk-reviews .exam-review.is-correct {
+  border-left: 3px solid var(--walk-green-strong);
+}
+
+.app-body .nl-walk-reviews .exam-review.is-wrong {
+  border-left: 3px solid var(--walk-rust);
+}
+
+.app-body .nl-walk-reviews .exam-review h3 {
+  color: var(--walk-ink);
+}
+
+.app-body .nl-walk-reviews .exam-review .answer-note {
+  color: var(--walk-muted);
+}
+
+/* ---------- Focus ---------- */
+
+.nl-walk :is(button, a):focus-visible,
+.nl-walk-reviews :is(button, a):focus-visible,
+.lesson-explainer-toggle:focus-visible {
+  outline: 3px solid var(--walk-ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes nl-walk-ping {
+  0% {
+    r: 6px;
+    opacity: 0.85;
+  }
+  70% {
+    r: 24px;
+    opacity: 0;
+  }
+  100% {
+    r: 24px;
+    opacity: 0;
+  }
+}
+
+@keyframes nl-walk-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1080px) {
+  .app-body .nl-walk-timeline.exam-nav {
+    border-top: 1px solid var(--walk-line);
+    border-left: 0;
+  }
+
+  .app-body .nl-walk .exam-nav-grid {
+    grid-template-columns: repeat(10, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .nl-exam-brief {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nl-exam-brief-scene {
+    max-width: none;
+    justify-self: stretch;
+  }
+
+  .nl-exam-runner-tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nl-walk-caption.exam-page {
+    padding: 16px 14px;
+  }
+
+  .app-body .nl-walk .exam-nav-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .nl-walk {
+    padding: 11px;
+  }
+
+  .nl-walk-hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nl-walk-chip:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .nl-walk-timeline ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .nl-walk-timeline ol::before {
+    display: none;
+  }
+
+  .nl-walk-step {
+    min-height: 44px;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 3px 4px;
+    text-align: left;
+  }
+
+  .nl-walk-step-label {
+    font-size: 0.875rem;
+  }
+
+  .nl-walk-actions .nl-walk-btn {
+    flex: 1;
+  }
+
+  .app-body .lesson-explainer-body {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .nl-walk-head {
+    align-items: flex-start;
+  }
+
+  .nl-walk-tools {
+    width: 100%;
+  }
+
+  .nl-walk-mini {
+    flex: 1;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-walk *,
+  .nl-walk *::before,
+  .nl-walk *::after,
+  .nl-walk-reviews *,
+  .nl-walk-reviews *::before,
+  .nl-walk-reviews *::after,
+  .lesson-explainer *,
+  .lesson-explainer *::before,
+  .lesson-explainer *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+
+  .nl-walk-node.is-current {
+    translate: none;
+  }
+
+  .nl-walk-packet {
+    transition: none !important;
+  }
+}

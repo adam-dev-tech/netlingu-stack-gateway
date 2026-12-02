@@ -264,7 +264,9 @@ export async function lesson(container, ctx, pathSlug, lessonSlug) {
           <div>
             <strong>${data.lesson.completed ? "You marked this lesson complete." : "Finished this lesson?"}</strong>
             <p class="small muted mb-0">
-              Completion is saved to your account and counts toward the path.
+              ${ctx.user.guest
+                ? "Completion is saved in this browser and counts toward the path."
+                : "Completion is saved to your account and counts toward the path."}
             </p>
           </div>
           <button class="btn ${data.lesson.completed ? "btn-ghost" : "btn-primary"}" type="button" id="toggle-complete">

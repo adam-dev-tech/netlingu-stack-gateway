@@ -5,6 +5,20 @@ const COOKIE_NAME = "nsg_session";
 const CSRF_COOKIE = "nsg_csrf";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+// Anonymous visitors browse public content through this synthetic identity.
+// It is never written to the database, so every progress write stays in the
+// browser (see public/js/local-api.js). Keeping the id at 0 means owner-scoped
+// SQL never matches a real account.
+const GUEST_USER = Object.freeze({
+  id: 0,
+  email: null,
+  name: "Guest",
+  avatar_url: null,
+  role: "user",
+  created_at: 0,
+  guest: true,
+});
+
 function hashToken(token) {
   return crypto.createHash("sha256").update(token).digest("hex");
 }
@@ -133,6 +147,23 @@ function wantsJson(req) {
 
 function requireAuth(req, res, next) {
   if (req.user) return next();
+  if (wantsJson(req)) {
+    return res.status(401).json({ error: "Sign in required" });
+  }
+  return res.redirect("/login");
+}
+
+// Content routes call this so anonymous visitors can read public material.
+// Progress stays in the browser, so a guest identity only ever reads rows that
+// belong to user 0 (none) and can never be mistaken for a real account.
+function attachGuest(req, _res, next) {
+  if (!req.user) req.user = GUEST_USER;
+  next();
+}
+
+// Progress writes and account-only reads still require a real session.
+function requireAccount(req, res, next) {
+  if (req.user && !req.user.guest) return next();
   if (wantsJson(req)) {
     return res.status(401).json({ error: "Sign in required" });
   }
@@ -282,6 +313,7 @@ function createGoogleClient(config) {
 module.exports = {
   COOKIE_NAME,
   CSRF_COOKIE,
+  GUEST_USER,
   hashToken,
   randomToken,
   hashPassword,
@@ -290,6 +322,8 @@ module.exports = {
   endSession,
   sessionMiddleware,
   requireAuth,
+  requireAccount,
+  attachGuest,
   requireAdmin,
   safeEqual,
   sameOrigin,

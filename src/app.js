@@ -8,8 +8,8 @@ const { rateLimit } = require("express-rate-limit");
 
 const { createDatabase } = require("./db");
 const {
+  GUEST_USER,
   sessionMiddleware,
-  requireAuth,
   requireAdmin,
   sameOrigin,
   csrfProtection,
@@ -23,15 +23,24 @@ const { version: APP_VERSION } = require("../package.json");
 const ASSET_FILES = [
   "styles.css",
   "theme-apple.css",
+  "landing.css",
+  "netlingu-catalog.css",
+  "walkthrough.css",
   "brand-logo.png",
   "brand-mark.png",
   "favicon.png",
   "apple-touch-icon.png",
+  "fonts/jetbrains-mono-latin.woff2",
   "js/main.js",
   "js/ui.js",
   "js/api.js",
+  "js/local-api.js",
   "js/captcha.js",
   "js/appearance.js",
+  "js/landing-features.js",
+  "js/landing-journey.js",
+  "js/app-walkthrough.js",
+  "js/walkthrough.js",
   "js/ios-simulator.js",
   "js/views/labs.js",
   "js/views/paths.js",
@@ -359,10 +368,10 @@ function createApp(options = {}) {
     authRoutes({ db, config }),
   );
 
-  app.get("/api/me", requireAuth, (req, res) => {
+  app.get("/api/me", (req, res) => {
     res.json({
-      user: req.user,
-      csrfToken: req.session.csrfToken,
+      user: req.user || GUEST_USER,
+      csrfToken: req.session ? req.session.csrfToken : "",
     });
   });
 
@@ -387,9 +396,10 @@ function createApp(options = {}) {
     require("./routes/admin")({ db, config }),
   );
 
-  app.use("/app", requireAuth, (req, res) => {
+  app.use("/app", (req, res) => {
     res.render("app", {
-      user: req.user,
+      user: req.user || GUEST_USER,
+      csrfToken: req.session ? req.session.csrfToken : "",
     });
   });
 

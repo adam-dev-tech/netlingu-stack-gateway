@@ -26,6 +26,24 @@ function readerView(document, page) {
       </div>
 
       <div class="reader">
+        <div class="reader-walkthrough" data-reader-walkthrough>
+          <div class="reader-walkthrough-head">
+            <span>
+              <span class="mono small muted">Reader walkthrough</span>
+              <strong>Follow the material page by page</strong>
+            </span>
+            <span class="reader-walkthrough-count" data-reader-count>
+              Page ${page ? page.pageNo : 1} of ${document.page_count}
+            </span>
+          </div>
+          <progress
+            class="reader-walkthrough-progress"
+            data-reader-progress
+            max="${document.page_count}"
+            value="${page ? page.pageNo : 1}"
+            aria-label="Document reading progress"
+          ></progress>
+        </div>
         <div class="reader-page">
           <pre id="reader-text">${page ? page.text || "(This page has no extractable text.)" : "(No text extracted.)"}</pre>
         </div>
@@ -148,6 +166,12 @@ export async function render(container, ctx, query) {
       readerHost.querySelector("#page-input").value = String(target);
       readerHost.querySelector("#page-indicator").textContent =
         `Page ${target} of ${activeDoc.document.page_count}`;
+      readerHost.querySelector("#reader-text")?.setAttribute("tabindex", "-1");
+      readerHost.querySelector("#reader-text")?.focus({ preventScroll: true });
+      const count = readerHost.querySelector("[data-reader-count]");
+      if (count) count.textContent = `Page ${target} of ${activeDoc.document.page_count}`;
+      const progress = readerHost.querySelector("[data-reader-progress]");
+      if (progress) progress.value = target;
     } catch (error) {
       toast(error.message, "error");
     }

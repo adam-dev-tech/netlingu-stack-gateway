@@ -27,7 +27,9 @@ export async function list(container, ctx) {
   container.innerHTML = html`
     ${pageHead(
       "Build projects",
-      "Open-ended builds with a checklist, verification evidence, and completion that stays with your account.",
+      ctx.user.guest
+        ? "Open-ended builds with a checklist, verification evidence, and completion saved in this browser."
+        : "Open-ended builds with a checklist, verification evidence, and completion that stays with your account.",
       "",
       "PROJECTS",
     )}

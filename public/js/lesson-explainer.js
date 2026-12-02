@@ -1,4 +1,5 @@
 import { html } from "./ui.js";
+import { bindWalkthrough, walkthroughProgress, walkScene } from "./walkthrough.js";
 
 const LESSON_EXPLANATIONS = {
   "ccna/how-networks-move-data": [
@@ -138,6 +139,10 @@ export function lessonExplanation(pathSlug, lesson) {
 }
 
 export function renderLessonExplainer(steps) {
+  const total = Math.max(1, steps.length);
+  const first = steps[0];
+  const initial = walkthroughProgress(0, total);
+
   return html`
     <details class="lesson-explainer">
       <summary class="lesson-explainer-toggle">
@@ -145,48 +150,101 @@ export function renderLessonExplainer(steps) {
           <span class="mono small muted">VISUAL GUIDE</span>
           <strong>Animated explanation</strong>
         </span>
-        <span class="lesson-explainer-parts">${steps.length} parts</span>
+        <span class="lesson-explainer-parts"><strong>${total}</strong><span>parts</span></span>
       </summary>
       <div class="lesson-explainer-body" data-lesson-explainer>
-        <p class="small muted">
-          Step through the key ideas. Each part highlights where it fits in the lesson.
-        </p>
-        <div class="lesson-flow" data-explainer-flow>
-          <div class="lesson-flow-track" aria-hidden="true">
-            <span class="lesson-flow-progress" data-explainer-progress></span>
+        <div class="nl-walk" data-walkthrough data-walk-total="${total}">
+          <div class="nl-walk-stage">
+            <div class="nl-walk-head">
+              <p class="nl-walk-kicker">Step-by-step</p>
+              <div class="nl-walk-tools">
+                <button class="nl-walk-mini" type="button" data-walk-replay>Replay</button>
+                <button class="nl-walk-mini" type="button" data-walk-pause>Pause</button>
+              </div>
+            </div>
+
+            <div class="nl-walk-hud" aria-hidden="true">
+              <div class="nl-walk-chip">
+                <span>Part</span>
+                <strong data-walk-chip-part>01 / ${String(total).padStart(2, "0")}</strong>
+              </div>
+              <div class="nl-walk-chip">
+                <span>Focus</span>
+                <strong data-walk-chip-focus>${first.title}</strong>
+              </div>
+              <div class="nl-walk-chip">
+                <span>Progress</span>
+                <strong data-walk-chip-progress>${initial.percent}%</strong>
+              </div>
+            </div>
+
+            <div class="nl-walk-scene-wrap">
+              ${walkScene(total, {
+                label: `Concept map with ${total} connected parts`,
+              })}
+            </div>
+
+            <div class="nl-walk-caption" aria-live="polite" aria-atomic="true">
+              <article class="nl-walk-panel" data-walk-panel>
+                <p class="nl-walk-count" data-walk-count data-explainer-count>
+                  PART 1 OF ${total}
+                </p>
+                <h3 class="nl-walk-title" data-walk-title data-explainer-title>
+                  ${first.title}
+                </h3>
+                <p class="nl-walk-detail" data-walk-detail data-explainer-detail>
+                  ${first.detail}
+                </p>
+              </article>
+              <div class="nl-walk-actions">
+                <button
+                  class="nl-walk-btn"
+                  type="button"
+                  data-walk-prev
+                  data-explainer-previous
+                  disabled
+                >
+                  Back
+                </button>
+                <button
+                  class="nl-walk-btn nl-walk-btn-primary"
+                  type="button"
+                  data-walk-next
+                  data-explainer-next
+                  ${total === 1 ? "disabled" : ""}
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+
+            <div class="nl-walk-timeline">
+              <div class="nl-walk-timeline-head">
+                <span>In this walkthrough</span>
+                <strong data-walk-timeline-count>01 / ${String(total).padStart(2, "0")}</strong>
+              </div>
+              <ol aria-label="Explanation parts">
+                ${steps.map(
+                  (step, index) => html`
+                    <li>
+                      <button
+                        class="nl-walk-step ${index === 0 ? "is-current" : ""}"
+                        type="button"
+                        data-walk-step
+                        data-explainer-step="${index}"
+                        aria-label="Show part ${index + 1}: ${step.title}"
+                        aria-pressed="${index === 0 ? "true" : "false"}"
+                        ${index === 0 ? html`aria-current="step"` : ""}
+                      >
+                        <span class="nl-walk-step-dot" aria-hidden="true">${index + 1}</span>
+                        <span class="nl-walk-step-label">${step.title}</span>
+                      </button>
+                    </li>
+                  `,
+                )}
+              </ol>
+            </div>
           </div>
-          <ol class="lesson-flow-steps" aria-label="Explanation parts">
-            ${steps.map(
-              (step, index) => html`
-                <li>
-                  <button
-                    class="lesson-flow-button ${index === 0 ? "is-current" : ""}"
-                    type="button"
-                    data-explainer-step="${index}"
-                    aria-label="Show part ${index + 1}: ${step.title}"
-                    aria-pressed="${index === 0 ? "true" : "false"}"
-                    ${index === 0 ? html`aria-current="step"` : ""}
-                  >
-                    <span class="lesson-flow-dot" aria-hidden="true">${index + 1}</span>
-                    <span class="lesson-flow-label">${step.title}</span>
-                  </button>
-                </li>
-              `,
-            )}
-          </ol>
-        </div>
-        <section class="lesson-explainer-current" aria-live="polite" aria-atomic="true">
-          <p class="mono small muted" data-explainer-count>PART 1 OF ${steps.length}</p>
-          <h3 data-explainer-title>${steps[0].title}</h3>
-          <p class="mb-0" data-explainer-detail>${steps[0].detail}</p>
-        </section>
-        <div class="row lesson-explainer-controls">
-          <button class="btn btn-ghost btn-small" type="button" data-explainer-previous disabled>
-            Previous part
-          </button>
-          <button class="btn btn-primary btn-small" type="button" data-explainer-next>
-            Next part
-          </button>
         </div>
       </div>
     </details>
@@ -195,49 +253,10 @@ export function renderLessonExplainer(steps) {
 
 export function bindLessonExplainer(container, steps) {
   const explainer = container.querySelector("[data-lesson-explainer]");
-  if (!explainer) return;
-
-  const flow = explainer.querySelector("[data-explainer-flow]");
-  if (flow) {
-    flow.style.setProperty("--step-count", String(Math.max(1, steps.length)));
-    flow.style.setProperty("--step-progress", "0");
-  }
-
-  const buttons = [...explainer.querySelectorAll("[data-explainer-step]")];
-  const previous = explainer.querySelector("[data-explainer-previous]");
-  const next = explainer.querySelector("[data-explainer-next]");
-  const count = explainer.querySelector("[data-explainer-count]");
-  const title = explainer.querySelector("[data-explainer-title]");
-  const detail = explainer.querySelector("[data-explainer-detail]");
-  let activeIndex = 0;
-
-  const selectStep = (index) => {
-    activeIndex = Math.max(0, Math.min(index, steps.length - 1));
-    const activeStep = steps[activeIndex];
-
-    buttons.forEach((button, buttonIndex) => {
-      const isCurrent = buttonIndex === activeIndex;
-      button.classList.toggle("is-current", isCurrent);
-      button.classList.toggle("is-complete", buttonIndex < activeIndex);
-      button.setAttribute("aria-pressed", String(isCurrent));
-      if (isCurrent) button.setAttribute("aria-current", "step");
-      else button.removeAttribute("aria-current");
-    });
-
-    count.textContent = `PART ${activeIndex + 1} OF ${steps.length}`;
-    title.textContent = activeStep.title;
-    detail.textContent = activeStep.detail;
-    previous.disabled = activeIndex === 0;
-    next.disabled = activeIndex === steps.length - 1;
-    explainer.style.setProperty(
-      "--step-progress",
-      String(steps.length === 1 ? 1 : activeIndex / (steps.length - 1)),
-    );
-  };
-
-  buttons.forEach((button, index) => {
-    button.addEventListener("click", () => selectStep(index));
+  if (!explainer) return null;
+  return bindWalkthrough(explainer, {
+    steps,
+    autoPlay: steps.length > 1,
+    keyboard: true,
   });
-  previous.addEventListener("click", () => selectStep(activeIndex - 1));
-  next.addEventListener("click", () => selectStep(activeIndex + 1));
 }

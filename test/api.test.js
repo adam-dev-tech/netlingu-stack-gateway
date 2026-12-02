@@ -104,6 +104,50 @@ test("unauthenticated API requests are rejected", async () => {
   assert.match(response.body.error, /sign in/i);
 });
 
+test("guests read public content but cannot write progress", async () => {
+  const client = request.agent(app);
+
+  const me = await client.get("/api/me").expect(200);
+  assert.equal(me.body.user.guest, true);
+  assert.equal(me.body.user.id, 0);
+
+  const shell = await client.get("/app").expect(200);
+  assert.match(shell.text, /Guest/);
+  assert.match(shell.text, /Progress saved in this browser/);
+
+  await client.get("/api/decks").expect(200);
+  await client.get("/api/review/cards").expect(200);
+  await client.get("/api/labs").expect(200);
+  await client.get("/api/paths").expect(200);
+  await client.get("/api/projects").expect(200);
+  await client.get("/api/scenarios").expect(200);
+  await client.get("/api/library").expect(200);
+
+  const quizzes = await client.get("/api/quizzes").expect(200);
+  const quiz = quizzes.body.quizzes.find((entry) => entry.question_count > 0);
+  assert.ok(quiz, "a seeded quiz is available to guests");
+  const study = await client.get(`/api/quizzes/${quiz.id}/study`).expect(200);
+  assert.ok(study.body.questions.length > 0);
+  assert.ok(
+    study.body.questions.every((question) => Number.isInteger(question.correctIndex)),
+    "study endpoint exposes answers for local scoring",
+  );
+
+  // Account-only progress stays locked.
+  await client.get("/api/notes").expect(401);
+  await client.get("/api/dashboard").expect(401);
+  await client.get("/api/review/queue").expect(401);
+  await client.post(`/api/quizzes/${quiz.id}/attempts`).expect(401);
+  await client
+    .put("/api/labs/1/progress")
+    .send({ status: "completed" })
+    .expect(401);
+  await client
+    .post("/api/paths/ccna/lessons/whatever/progress")
+    .send({ completed: true })
+    .expect(401);
+});
+
 test("stale session cookies are cleared without failing the request", async () => {
   const response = await request(app)
     .get("/")
@@ -835,6 +879,31 @@ test("exam submissions past the deadline are flagged as overtime", async () => {
   assert.equal(fetched.body.attempt.overtime, true);
 });
 
+test("app shell loads catalogue design and interactive walkthrough assets", async () => {
+  const client = request.agent(app);
+  await devLogin(client, "admin@local.test", "Local Admin");
+  const shell = await client.get("/app").expect(200);
+
+  assert.match(shell.text, /\/netlingu-catalog\.css/);
+  assert.match(shell.text, /\/js\/app-walkthrough\.js/);
+  await client.get("/netlingu-catalog.css").expect(200);
+  await client.get("/js/app-walkthrough.js").expect(200);
+
+  const libraryView = fs.readFileSync(
+    path.join(__dirname, "../public/js/views/library.js"),
+    "utf8",
+  );
+  assert.match(libraryView, /data-reader-walkthrough/);
+  assert.match(libraryView, /Reader walkthrough/);
+
+  const explainer = fs.readFileSync(
+    path.join(__dirname, "../public/js/lesson-explainer.js"),
+    "utf8",
+  );
+  assert.match(explainer, /lesson-explainer/);
+  assert.match(explainer, /data-explainer-step/);
+});
+
 test("public landing, pricing, and legal pages render", async () => {
   const landing = await request(app).get("/").expect(200);
   assertAppearanceControl(landing.text);
@@ -852,7 +921,7 @@ test("public landing, pricing, and legal pages render", async () => {
   const pricing = await request(app).get("/pricing").expect(200);
   assertAppearanceControl(pricing.text);
   assert.match(pricing.text, /Study Pass/);
-  assert.match(pricing.text, /Create free account/);
+  assert.match(pricing.text, /Start studying free/);
   assert.match(pricing.text, /No payment details are collected/);
 
   for (const [path, heading] of [

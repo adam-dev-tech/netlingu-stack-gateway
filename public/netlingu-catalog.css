@@ -1,0 +1,221 @@
+/* Warm catalogue design shared by every study-lab page. */
+.app-body {
+  --catalog-paper: var(--nl-paper);
+  --catalog-paper-2: var(--nl-paper-2);
+  --catalog-panel: var(--nl-panel);
+  --catalog-line: var(--nl-line);
+  --catalog-line-strong: var(--nl-line-strong);
+  --catalog-ink: var(--nl-ink);
+  --catalog-muted: var(--nl-muted);
+  --catalog-green: var(--nl-green);
+  --catalog-green-strong: var(--nl-green-strong);
+  --catalog-green-tile: var(--nl-green-tile);
+  --catalog-mono: var(--nl-mono);
+  background: var(--catalog-paper);
+  color: var(--catalog-ink);
+  font-family: var(--catalog-mono);
+}
+
+html[data-theme="dark"] .app-body {
+  --catalog-paper: #211e1a;
+  --catalog-paper-2: #25211c;
+  --catalog-panel: #26231e;
+  --catalog-line: #3a352d;
+  --catalog-line-strong: #574f44;
+  --catalog-ink: #efe6d6;
+  --catalog-muted: #b3a695;
+  --catalog-green: #8fbf72;
+  --catalog-green-strong: #9ecf80;
+  --catalog-green-tile: #4f5c38;
+  background: var(--catalog-paper);
+  color: var(--catalog-ink);
+}
+
+.app-body .app-shell,
+.app-body .topbar,
+.app-body .sidebar {
+  background: var(--catalog-paper);
+  color: var(--catalog-ink);
+}
+
+.app-body .sidebar {
+  border-right: 1.5px solid var(--catalog-ink);
+}
+
+.app-body .topbar {
+  border-bottom: 1.5px solid var(--catalog-ink);
+}
+
+.app-body .nav-link {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: var(--catalog-mono);
+}
+
+.app-body .nav-link:hover {
+  border-color: var(--catalog-line);
+  background: var(--catalog-panel);
+}
+
+.app-body .nav-link.is-active {
+  border-color: var(--catalog-line-strong);
+  background: var(--catalog-green-tile);
+  color: var(--catalog-ink);
+  box-shadow: inset 3px 0 0 var(--catalog-green-strong);
+}
+
+.app-body .view {
+  max-width: 1360px;
+  margin-inline: auto;
+  padding: 28px 30px 64px;
+}
+
+.app-body .view > * {
+  animation: catalog-enter 180ms ease-out both;
+}
+
+.app-body .panel,
+.app-body .lesson-article,
+.app-body .lesson-toc,
+.app-body .lesson-side-card,
+.app-body .lesson-complete,
+.app-body .path-card,
+.app-body .doc-card,
+.app-body .project-card,
+.app-body .scenario-card,
+.app-body .quiz-card,
+.app-body .exam-card,
+.app-body .deck-card {
+  border: 1.3px solid var(--catalog-line-strong);
+  border-radius: 10px;
+  background: var(--catalog-panel);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 1px 0 rgba(80, 60, 35, 0.08),
+    0 16px 32px -26px rgba(80, 60, 35, 0.55);
+}
+
+.app-body .section-head h2,
+.app-body .lesson-article h2,
+.app-body .lesson-article h3,
+.app-body .panel h2,
+.app-body .panel h3 {
+  color: var(--catalog-ink);
+}
+
+.app-body .lesson-explainer,
+.app-body .visual-panel,
+.app-body .reader-walkthrough {
+  border: 1.3px solid var(--catalog-line-strong);
+  border-radius: 10px;
+  background: var(--catalog-panel);
+}
+
+.app-body .lesson-flow-track {
+  height: 4px;
+  background: var(--catalog-line);
+}
+
+.app-body .lesson-flow-progress {
+  background: var(--catalog-green-strong);
+}
+
+.app-body .lesson-flow-button.is-current .lesson-flow-dot {
+  border-color: var(--catalog-ink);
+  background: var(--catalog-green);
+  color: var(--catalog-ink);
+}
+
+.app-body .lesson-explainer-current {
+  border: 1.3px solid var(--catalog-line-strong);
+  background: var(--catalog-paper-2);
+  box-shadow: 1.5px 2.5px 0 var(--catalog-ink);
+  transform: none;
+}
+
+.app-body .visual-canvas {
+  border: 1px solid var(--catalog-line);
+  background:
+    linear-gradient(var(--catalog-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--catalog-line) 1px, transparent 1px),
+    var(--catalog-panel);
+  background-size: 24px 24px;
+}
+
+.app-body .reader-walkthrough {
+  grid-column: 1 / -1;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.app-body .reader-walkthrough-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.app-body .reader-walkthrough-head > span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-body .reader-walkthrough-count {
+  color: var(--catalog-muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.app-body .reader-walkthrough-progress {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: var(--catalog-line);
+  accent-color: var(--catalog-green-strong);
+}
+
+.app-body .reader-walkthrough-progress::-webkit-progress-bar {
+  background: var(--catalog-line);
+  border-radius: 999px;
+}
+
+.app-body .reader-walkthrough-progress::-webkit-progress-value {
+  background: var(--catalog-green-strong);
+  border-radius: 999px;
+}
+
+.app-body .reader-walkthrough-progress::-moz-progress-bar {
+  background: var(--catalog-green-strong);
+  border-radius: 999px;
+}
+
+@keyframes catalog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-body .view > * {
+    animation: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .app-body .view {
+    padding: 20px 16px 48px;
+  }
+
+  .app-body .sidebar {
+    border-right: 1.5px solid var(--catalog-ink);
+  }
+}

@@ -1,6 +1,6 @@
 const express = require("express");
 
-const { requireAuth } = require("../auth");
+const { attachGuest, requireAccount } = require("../auth");
 const { quizScope, canViewQuiz, isAdmin } = require("../access");
 const { HttpError, integer, parseJson } = require("../util");
 
@@ -75,7 +75,7 @@ function loadAttemptResults(db, attempt, viewer) {
 
 module.exports = function quizRoutes({ db }) {
   const router = express.Router();
-  router.use(requireAuth);
+  router.use(attachGuest);
 
   router.get("/", (req, res) => {
     const scope = quizScope(req.user, "q");
@@ -146,7 +146,32 @@ module.exports = function quizRoutes({ db }) {
     });
   });
 
-  router.post("/:id/attempts", (req, res) => {
+  // Content-only question bank, including answer keys. Anonymous clients use
+  // this to score attempts locally; nothing is written server-side.
+  router.get("/:id/study", (req, res) => {
+    const quiz = db.prepare("SELECT * FROM quizzes WHERE id = ?").get(req.params.id);
+    if (!quiz || !canViewQuiz(req.user, quiz)) {
+      throw new HttpError(404, "Quiz not found");
+    }
+    const questions = db
+      .prepare(
+        "SELECT * FROM quiz_questions WHERE quiz_id = ? ORDER BY order_index, id",
+      )
+      .all(quiz.id);
+    res.json({
+      quiz: {
+        id: Number(quiz.id),
+        title: quiz.title,
+        description: quiz.description,
+        mode: quiz.mode === "exam" ? "exam" : "quiz",
+        timedMinutes: Number(quiz.timed_minutes || 0),
+        questionCount: questions.length,
+      },
+      questions: questions.map(mapQuestion),
+    });
+  });
+
+  router.post("/:id/attempts", requireAccount, (req, res) => {
     const quiz = db.prepare("SELECT * FROM quizzes WHERE id = ?").get(req.params.id);
     if (!quiz || !canViewQuiz(req.user, quiz)) {
       throw new HttpError(404, "Quiz not found");
@@ -185,7 +210,7 @@ module.exports = function quizRoutes({ db }) {
     });
   });
 
-  router.post("/attempts/:id/submit", (req, res) => {
+  router.post("/attempts/:id/submit", requireAccount, (req, res) => {
     const attempt = db
       .prepare("SELECT * FROM quiz_attempts WHERE id = ?")
       .get(req.params.id);
@@ -262,7 +287,7 @@ module.exports = function quizRoutes({ db }) {
     res.json(loadAttemptResults(db, updated, req.user));
   });
 
-  router.get("/attempts/:id", (req, res) => {
+  router.get("/attempts/:id", requireAccount, (req, res) => {
     const attempt = db
       .prepare("SELECT * FROM quiz_attempts WHERE id = ?")
       .get(req.params.id);
